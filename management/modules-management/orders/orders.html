@@ -1,0 +1,155 @@
+<section class="orders-wrapper">
+
+  <div class="orders-header">
+    <h2>Gestão de Encomendas</h2>
+    <p>Pipeline completo de encomendas até venda</p>
+  </div>
+
+  <div class="orders-grid">
+
+    <button class="orders-card" data-order="new">
+      <i class="fa-solid fa-plus"></i>
+      <span>Nova Encomenda</span>
+    </button>
+
+    <button class="orders-card" data-order="pending">
+      <i class="fa-solid fa-clock"></i>
+      <span>Pendentes</span>
+    </button>
+
+    <button class="orders-card" data-order="production">
+      <i class="fa-solid fa-box"></i>
+      <span>Em Preparação</span>
+    </button>
+
+    <button class="orders-card" data-order="delivery">
+      <i class="fa-solid fa-truck"></i>
+      <span>Envios</span>
+    </button>
+
+    <button class="orders-card" data-order="completed">
+      <i class="fa-solid fa-check"></i>
+      <span>Concluídas</span>
+    </button>
+
+  </div>
+
+</section>
+
+
+<section class="orders-container">
+
+  <h1>Gestão de Encomendas</h1>
+
+  <div class="orders-layout">
+
+    <!-- CRIAR ENCOMENDA -->
+    <div class="card order-create">
+
+      <h2>Criar Encomenda</h2>
+
+      <form id="orderForm">
+
+        <div class="form-group">
+          <label>Cliente</label>
+          <input type="text" id="customerName" placeholder="Nome do Cliente" required />
+        </div>
+
+        <div class="form-group">
+          <label>Contacto</label>
+          <input type="text" id="customerContact" placeholder="Telefone / WhatsApp" />
+        </div>
+
+        <div class="form-group">
+          <label>Origem</label>
+          <select id="orderSource">
+            <option value="loja">Loja Física</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="instagram">Instagram</option>
+            <option value="site">Website</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Criar Encomenda
+        </button>
+
+      </form>
+
+      <!-- ADICIONAR PRODUTOS -->
+
+      <div id="currentOrderSection" class="current-order" style="display:none;">
+
+        <h3>Itens da Encomenda</h3>
+
+        <div class="order-add-product">
+
+          <select id="productSelect"></select>
+
+          <input
+            type="number"
+            id="productQty"
+            placeholder="Quantidade"
+            min="1"
+            value="1"
+          />
+
+          <button id="addItemBtn" class="btn-secondary">
+            Adicionar
+          </button>
+
+        </div>
+
+        <ul id="orderItems" class="order-items"></ul>
+
+        <div class="order-total">
+          <strong>Total:</strong>
+          <span id="orderTotal">0</span>
+        </div>
+
+        <button id="finalizeOrderBtn" class="btn-success">
+          Finalizar Encomenda
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- LISTA DE ENCOMENDAS -->
+
+    <div class="card order-list">
+
+      <h2>Lista de Encomendas</h2>
+
+      <table class="orders-table">
+
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Origem</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="orderList"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- ESTATÍSTICAS -->
+
+  <div class="card orders-stats">
+
+    <h2>Estatísticas</h2>
+
+    <div id="orderStats"></div>
+
+  </div>
+
+</section>

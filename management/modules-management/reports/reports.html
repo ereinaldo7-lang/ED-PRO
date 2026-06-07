@@ -1,0 +1,74 @@
+<section class="reports">
+
+  <h1>Relatórios</h1>
+
+  <div class="card">
+  <h3>Alertas Inteligentes</h3>
+  <ul id="alertsList"></ul>
+</div>
+
+  <div class="card">
+    <label>
+      Loja
+      <select id="storeFilter">
+        <option value="">Todas</option>
+      </select>
+    </label>
+
+    <label>
+      De
+      <input type="date" id="startDate" />
+    </label>
+
+    <label>
+      Até
+      <input type="date" id="endDate" />
+    </label>
+
+    <button id="applyFilters" class="btn btn-primary">
+      Aplicar filtros
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>Resumo</h3>
+    <p>Total de vendas: <strong id="reportSales">0</strong></p>
+    <p>Faturação: <strong id="reportRevenue">0</strong></p>
+  
+    <div class="actions">
+      <button id="exportCsv" class="btn btn-outline">
+        Exportar CSV
+      </button>
+
+      <button id="exportPdf" class="btn btn-outline">
+        Exportar PDF
+      </button>
+</div>
+
+  </div>
+
+  <div class="card">
+    <h3>Vendas</h3>
+    <table class="wela-table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Loja</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+  <h3>Evolução de Vendas</h3>
+  <canvas id="salesChart" height="120"></canvas>
+</div>
+
+<div class="card">
+  <h3>Vendas por Produto / Serviço</h3>
+  <canvas id="productChart" height="140"></canvas>
+</div>
+
+</section>

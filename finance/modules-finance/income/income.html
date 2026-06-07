@@ -1,0 +1,122 @@
+<section class="card">
+
+<h2>Rendimentos</h2>
+
+<form id="incomeForm">
+
+<select id="type">
+
+<option>Salário fixo</option>
+<option>Salário variável</option>
+<option>Rendimentos empresariais</option>
+<option>Freelance</option>
+<option>Rendas</option>
+<option>Dividendos</option>
+<option>Subsídios</option>
+<option>Pensões</option>
+<option>Entradas extraordinárias</option>
+
+</select>
+
+<input 
+id="source"
+placeholder="Origem">
+
+<input 
+id="amount"
+type="number"
+placeholder="Valor">
+
+<select id="frequency">
+
+<option value="monthly">
+Mensal
+</option>
+
+<option value="yearly">
+Anual
+</option>
+
+<option value="once">
+Único
+</option>
+
+</select>
+
+<input 
+id="growth"
+type="number"
+placeholder="% crescimento anual">
+
+<button>
+
+Adicionar
+
+</button>
+
+</form>
+
+<div id="incomeList"></div>
+
+</section>
+
+
+<section class="card">
+
+<h3>Simulação crescimento salarial</h3>
+
+<input id="simSalary"
+placeholder="Salário atual"
+type="number">
+
+<input id="simGrowth"
+placeholder="% aumento anual"
+type="number">
+
+<input id="simYears"
+placeholder="anos"
+type="number">
+
+<button id="simulate">
+
+Simular
+
+</button>
+
+<div id="simulationResult">
+
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h3>Projeção financeira</h3>
+
+<button data-years="5">
+
+5 anos
+
+</button>
+
+<button data-years="10">
+
+10 anos
+
+</button>
+
+<button data-years="20">
+
+20 anos
+
+</button>
+
+<div id="projection">
+
+</div>
+
+</section>
+
+<link rel="stylesheet"
+href="/finance/modules-finance/income/income.css">

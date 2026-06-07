@@ -1,0 +1,407 @@
+<section class="warehouse-wrapper" id="warehouseMenu">
+
+  <div class="warehouse-header">
+    <h2>Gestão de Armazém</h2>
+    <p>Controlo logístico, movimentações e organização física</p>
+  </div>
+
+  <div class="warehouse-grid">
+
+    <button class="warehouse-card" data-warehouse="inventory">
+      <i class="fa-solid fa-boxes-stacked"></i>
+      <span>Inventário Geral</span>
+    </button>
+
+    <button class="warehouse-card" data-warehouse="movements">
+      <i class="fa-solid fa-right-left"></i>
+      <span>Movimentações</span>
+    </button>
+
+    <button class="warehouse-card" data-warehouse="locations">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>Localizações</span>
+    </button>
+
+    <button class="warehouse-card" data-warehouse="transfers">
+      <i class="fa-solid fa-truck-ramp-box"></i>
+      <span>Transferências</span>
+    </button>
+
+  </div>
+
+</section>
+
+
+
+
+<section class="warehouse-container">
+
+  <header class="warehouse-header">
+    <h1>Gestão de Armazém</h1>
+    <p class="subtitle">Organização, Localização e Inventário</p>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="warehouse-metrics">
+
+    <div class="card">
+      <h3>Total Armazéns</h3>
+      <p id="metricWarehouses">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Total Localizações</h3>
+      <p id="metricLocations">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Produtos Alocados</h3>
+      <p id="metricAllocated">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Diferenças Inventário</h3>
+      <p id="metricInventoryDiff">0</p>
+    </div>
+
+  </section>
+
+ <!-- ============================= -->
+
+<!-- WAREHOUSE SECTIONS (ACCORDION) -->
+
+<!-- ============================= -->
+
+<div class="warehouse-sections">
+
+  <!-- ARMAZÉNS -->
+
+  <button class="warehouse-section-btn" data-tab="warehouses">
+    Armazéns
+  </button>
+
+  <section class="tab-content" id="tab-warehouses">
+
+```
+<form id="warehouseForm">
+  <input type="hidden" id="warehouseId" />
+
+  <div class="form-group">
+    <label>Nome do Armazém</label>
+    <input type="text" id="warehouseName" required />
+  </div>
+
+  <div class="form-group">
+    <label>Localização Física</label>
+    <input type="text" id="warehouseAddress" />
+  </div>
+
+  <button type="submit">Salvar Armazém</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Localização</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody id="warehouseTable"></tbody>
+</table>
+```
+
+  </section>
+
+  <!-- LOCALIZAÇÕES -->
+
+  <button class="warehouse-section-btn" data-tab="locations">
+    Localizações
+  </button>
+
+  <section class="tab-content" id="tab-locations">
+
+```
+<form id="locationForm">
+  <input type="hidden" id="locationId" />
+
+  <select id="locationWarehouse" required></select>
+
+  <input type="text" id="locationCode" placeholder="Ex: A1-03-N2" required />
+  <input type="text" id="locationDescription" placeholder="Descrição opcional" />
+
+  <button type="submit">Salvar Localização</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Armazém</th>
+      <th>Código</th>
+      <th>Descrição</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody id="locationTable"></tbody>
+</table>
+```
+
+  </section>
+
+  <!-- ALOCAÇÃO -->
+
+  <button class="warehouse-section-btn" data-tab="allocation">
+    Alocação
+  </button>
+
+  <section class="tab-content" id="tab-allocation">
+
+```
+<form id="allocationForm">
+  <select id="allocationProduct" required></select>
+  <select id="allocationLocation" required></select>
+  <input type="number" id="allocationQuantity" min="1" required />
+  <button type="submit">Alocar Produto</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Produto</th>
+      <th>Localização</th>
+      <th>Quantidade</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody id="allocationTable"></tbody>
+</table>
+```
+
+  </section>
+
+  <!-- MOVIMENTAÇÕES -->
+
+  <button class="warehouse-section-btn" data-tab="movements">
+    Movimentações
+  </button>
+
+  <section class="tab-content" id="tab-movements">
+
+```
+<form id="movementForm">
+  <select id="movementProduct" required></select>
+  <select id="movementFrom" required></select>
+  <select id="movementTo" required></select>
+  <input type="number" id="movementQty" required min="1"/>
+  <button type="submit">Transferir</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Produto</th>
+      <th>De</th>
+      <th>Para</th>
+      <th>Qtd</th>
+      <th>Data</th>
+    </tr>
+  </thead>
+  <tbody id="movementTable"></tbody>
+</table>
+```
+
+  </section>
+
+  <!-- INVENTÁRIO -->
+
+  <button class="warehouse-section-btn" data-tab="inventory">
+    Inventário
+  </button>
+
+  <section class="tab-content" id="tab-inventory">
+
+```
+<form id="inventoryForm">
+  <select id="inventoryProduct"></select>
+  <select id="inventoryLocation"></select>
+  <input type="number" id="inventoryCounted" min="0"/>
+  <button type="submit">Registrar Contagem</button>
+</form>
+
+<table class="table">
+<thead>
+<tr>
+<th>Produto</th>
+<th>Localização</th>
+<th>Stock Esperado</th>
+<th>Contagem Física</th>
+<th>Diferença</th>
+<th>Ação</th>
+</tr>
+</thead>
+  <tbody id="inventoryTable"></tbody>
+</table>
+```
+
+  </section>
+
+</div>
+
+
+
+
+
+  <section class="warehouse-docs">
+
+  <div class="warehouse-doc-card">
+
+    <section class="warehouse-docs">
+
+  <div class="warehouse-doc-card">
+
+```
+<h2>Como funciona a Gestão de Armazém</h2>
+
+<p>
+  O módulo de Gestão de Armazém organiza e controla a forma como os produtos
+  são armazenados, localizados e movimentados dentro da empresa. O sistema
+  permite estruturar os armazéns, distribuir o stock por localizações físicas
+  e acompanhar as movimentações internas, garantindo controlo logístico e
+  rastreabilidade do stock.
+</p>
+
+<div class="warehouse-flow">
+
+  <div class="flow-step">
+    <h4>1. Criar Armazéns</h4>
+    <p>
+      O primeiro passo é registar os armazéns existentes na empresa. Cada
+      armazém representa um espaço físico onde os produtos podem ser
+      armazenados, como por exemplo armazém central, loja, depósito ou
+      centro de distribuição.
+    </p>
+  </div>
+
+  <div class="flow-step">
+    <h4>2. Definir Localizações</h4>
+    <p>
+      Dentro de cada armazém podem existir várias localizações físicas
+      organizadas por corredores, prateleiras ou níveis. Cada localização
+      recebe um código único (ex: A1-03-N2), permitindo identificar
+      exatamente onde cada produto está guardado.
+    </p>
+  </div>
+
+  <div class="flow-step">
+    <h4>3. Alocar Produtos</h4>
+    <p>
+      A alocação distribui o stock disponível de um produto pelas diferentes
+      localizações do armazém. Um produto pode estar dividido em várias
+      posições físicas, mas a soma das alocações nunca pode ultrapassar
+      o stock real registado no sistema.
+    </p>
+  </div>
+
+  <div class="flow-step">
+    <h4>4. Movimentar Stock</h4>
+    <p>
+      As movimentações permitem transferir produtos entre localizações
+      dentro do mesmo armazém. Isto é útil quando há reorganização do
+      espaço, reposição de prateleiras ou preparação de mercadoria.
+    </p>
+  </div>
+
+  <div class="flow-step">
+    <h4>5. Realizar Inventário</h4>
+    <p>
+      O inventário consiste na contagem física dos produtos nas localizações.
+      O sistema compara a contagem real com o stock registado e identifica
+      possíveis diferenças. Quando existem discrepâncias, podem ser feitos
+      ajustes para corrigir o stock do sistema.
+    </p>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <div class="warehouse-doc-card">
+
+```
+<h2>Glossário de Termos</h2>
+
+<div class="glossary">
+
+  <div class="term">
+    <strong>Armazém</strong>
+    <p>
+      Espaço físico onde os produtos são guardados e geridos pela empresa.
+    </p>
+  </div>
+
+  <div class="term">
+    <strong>Localização</strong>
+    <p>
+      Posição específica dentro de um armazém utilizada para armazenar
+      produtos (ex: corredor, prateleira ou nível).
+    </p>
+  </div>
+
+  <div class="term">
+    <strong>Stock</strong>
+    <p>
+      Quantidade total disponível de um produto registada no sistema.
+    </p>
+  </div>
+
+  <div class="term">
+    <strong>Alocação</strong>
+    <p>
+      Distribuição do stock de um produto entre diferentes localizações
+      dentro do armazém.
+    </p>
+  </div>
+
+  <div class="term">
+    <strong>Movimentação</strong>
+    <p>
+      Transferência de produtos entre localizações internas do armazém.
+    </p>
+  </div>
+
+  <div class="term">
+    <strong>Inventário</strong>
+    <p>
+      Processo de contagem física dos produtos armazenados para validar
+      se o stock real corresponde ao registado no sistema.
+    </p>
+  </div>
+
+  <div class="term">
+    <strong>Diferença de Inventário</strong>
+    <p>
+      Variação entre o stock esperado pelo sistema e a quantidade
+      realmente encontrada durante a contagem física.
+    </p>
+  </div>
+
+  <div class="term">
+    <strong>Logística Interna</strong>
+    <p>
+      Conjunto de operações relacionadas com armazenamento,
+      organização, movimentação e controlo de produtos dentro
+      do armazém.
+    </p>
+  </div>
+
+</div>
+```
+
+  </div>
+
+</section>
+
+
+</section>
+</section>

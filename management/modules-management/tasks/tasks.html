@@ -1,0 +1,162 @@
+<section class="tasks-wrapper">
+
+  <div class="tasks-header">
+    <h2>Gestão de Tarefas</h2>
+    <p>Planeamento, acompanhamento e controlo operacional</p>
+  </div>
+
+  <div class="tasks-grid">
+
+    <button class="task-card" data-task="board">
+      <i class="fa-solid fa-table-columns"></i>
+      <span>Quadro Kanban</span>
+    </button>
+
+    <button class="task-card" data-task="list">
+      <i class="fa-solid fa-list"></i>
+      <span>Lista de Tarefas</span>
+    </button>
+
+    <button class="task-card" data-task="calendar">
+      <i class="fa-solid fa-calendar-days"></i>
+      <span>Calendário</span>
+    </button>
+
+    <button class="task-card" data-task="reports">
+      <i class="fa-solid fa-chart-simple"></i>
+      <span>Relatórios</span>
+    </button>
+
+  </div>
+
+</section>
+
+
+<section class="tasks-wrapper">
+
+  <header class="tasks-header">
+    <div>
+      <h1>Gestão de Tarefas</h1>
+      <p>Planeamento, acompanhamento e execução operacional</p>
+    </div>
+
+    <div class="tasks-actions">
+      <button id="newTaskBtn" class="primary-btn">
+        <i class="fa-solid fa-plus"></i>
+        Nova Tarefa
+      </button>
+    </div>
+  </header>
+
+
+  <!-- MÉTRICAS OPERACIONAIS -->
+
+  <section class="tasks-metrics">
+
+    <div class="metric-card">
+      <span>Tarefas Totais</span>
+      <strong id="metricTotalTasks">0</strong>
+    </div>
+
+    <div class="metric-card">
+      <span>Em Progresso</span>
+      <strong id="metricInProgress">0</strong>
+    </div>
+
+    <div class="metric-card">
+      <span>Concluídas</span>
+      <strong id="metricCompleted">0</strong>
+    </div>
+
+    <div class="metric-card">
+      <span>Atrasadas</span>
+      <strong id="metricOverdue">0</strong>
+    </div>
+
+  </section>
+
+
+
+  <!-- FILTROS -->
+
+  <section class="tasks-filters">
+
+    <input
+      type="text"
+      id="taskSearch"
+      placeholder="Pesquisar tarefa..."
+    >
+
+    <select id="taskStatusFilter">
+      <option value="">Todos os estados</option>
+      <option value="todo">Por fazer</option>
+      <option value="progress">Em progresso</option>
+      <option value="done">Concluído</option>
+    </select>
+
+    <select id="taskPriorityFilter">
+      <option value="">Todas prioridades</option>
+      <option value="low">Baixa</option>
+      <option value="medium">Média</option>
+      <option value="high">Alta</option>
+    </select>
+
+    <select id="taskAssigneeFilter">
+      <option value="">Todos responsáveis</option>
+    </select>
+
+  </section>
+
+
+
+  <!-- NAVEGAÇÃO DAS VISTAS -->
+
+  <section class="tasks-navigation">
+
+    <button class="task-card active" data-task="board">
+      <i class="fa-solid fa-table-columns"></i>
+      <span>Quadro Kanban</span>
+    </button>
+
+    <button class="task-card" data-task="list">
+      <i class="fa-solid fa-list"></i>
+      <span>Lista de Tarefas</span>
+    </button>
+
+    <button class="task-card" data-task="calendar">
+      <i class="fa-solid fa-calendar-days"></i>
+      <span>Calendário</span>
+    </button>
+
+    <button class="task-card" data-task="reports">
+      <i class="fa-solid fa-chart-simple"></i>
+      <span>Relatórios</span>
+    </button>
+
+  </section>
+
+
+
+  <!-- CONTEÚDO DINÂMICO -->
+
+  <section class="tasks-content">
+
+    <div id="tasksViewContainer">
+
+      <!-- Kanban -->
+      <div id="kanbanView" class="task-view active"></div>
+
+      <!-- Lista -->
+      <div id="listView" class="task-view"></div>
+
+      <!-- Calendário -->
+      <div id="calendarView" class="task-view"></div>
+
+      <!-- Relatórios -->
+      <div id="reportsView" class="task-view"></div>
+
+    </div>
+
+  </section>
+
+</section>

@@ -1,0 +1,43 @@
+<section class="kits">
+
+    <label>
+  Loja
+  <select id="storeSelect" required>
+    <option value="">Selecione a loja</option>
+  </select>
+</label>
+
+  <h1>Kits / Combos</h1>
+  <p class="subtitle">Produtos compostos por vários itens</p>
+
+  <form id="kitForm" class="card">
+
+    <label>
+      Nome do Kit
+      <input type="text" id="kitName" required />
+    </label>
+
+    <label>
+      Preço do Kit
+      <input type="number" id="kitPrice" step="0.01" required />
+    </label>
+
+    <h4>Itens do Kit</h4>
+    <div id="kitItems"></div>
+
+    <button type="button" id="addKitItem" class="btn btn-outline">
+      + Adicionar item
+    </button>
+
+    <button type="button" id="saveKitBtn" class="btn btn-primary">
+      Guardar Kit
+    </button>
+
+  </form>
+
+  <div class="card">
+    <h3>Lista de Kits</h3>
+    <ul id="kitsList"></ul>
+  </div>
+
+</section>

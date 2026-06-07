@@ -1,0 +1,118 @@
+<section class="calendar-wrapper">
+
+  <div class="calendar-header">
+    <h2>Agenda Geral</h2>
+    <p>Planeamento global de eventos, compromissos e prazos</p>
+  </div>
+
+  <div class="calendar-grid">
+
+    <button class="calendar-card" data-cal="day">
+      <i class="fa-solid fa-calendar-day"></i>
+      <span>Visão Diária</span>
+    </button>
+
+    <button class="calendar-card" data-cal="week">
+      <i class="fa-solid fa-calendar-week"></i>
+      <span>Visão Semanal</span>
+    </button>
+
+    <button class="calendar-card" data-cal="month">
+      <i class="fa-solid fa-calendar"></i>
+      <span>Visão Mensal</span>
+    </button>
+
+    <button class="calendar-card" data-cal="events">
+      <i class="fa-solid fa-bell"></i>
+      <span>Eventos & Alertas</span>
+    </button>
+
+  </div>
+
+</section>
+
+
+<section class="agenda-wrapper">
+
+  <header class="agenda-header">
+    <div>
+      <h1>Agenda</h1>
+      <p>Planeamento de compromissos e eventos operacionais</p>
+    </div>
+
+    <div class="agenda-actions">
+      <button id="newEventBtn" class="primary-btn">
+        <i class="fa-solid fa-plus"></i>
+        Novo Evento
+      </button>
+    </div>
+  </header>
+
+
+  <section class="agenda-metrics">
+
+    <div class="metric-card">
+      <span>Eventos Hoje</span>
+      <strong id="metricTodayEvents">0</strong>
+    </div>
+
+    <div class="metric-card">
+      <span>Eventos da Semana</span>
+      <strong id="metricWeekEvents">0</strong>
+    </div>
+
+    <div class="metric-card">
+      <span>Eventos do Mês</span>
+      <strong id="metricMonthEvents">0</strong>
+    </div>
+
+    <div class="metric-card">
+      <span>Alertas Ativos</span>
+      <strong id="metricAlerts">0</strong>
+    </div>
+
+  </section>
+
+
+  <section class="agenda-navigation">
+
+    <button class="agenda-card active" data-agenda="day">
+      <i class="fa-solid fa-calendar-day"></i>
+      <span>Visão Diária</span>
+    </button>
+
+    <button class="agenda-card" data-agenda="week">
+      <i class="fa-solid fa-calendar-week"></i>
+      <span>Visão Semanal</span>
+    </button>
+
+    <button class="agenda-card" data-agenda="month">
+      <i class="fa-solid fa-calendar"></i>
+      <span>Visão Mensal</span>
+    </button>
+
+    <button class="agenda-card" data-agenda="alerts">
+      <i class="fa-solid fa-bell"></i>
+      <span>Eventos e Alertas</span>
+    </button>
+
+  </section>
+
+
+  <section class="agenda-content">
+
+    <div id="agendaViewContainer">
+
+      <div id="agendaDayView" class="agenda-view active"></div>
+
+      <div id="agendaWeekView" class="agenda-view"></div>
+
+      <div id="agendaMonthView" class="agenda-view"></div>
+
+      <div id="agendaAlertsView" class="agenda-view"></div>
+
+    </div>
+
+  </section>
+
+</section>

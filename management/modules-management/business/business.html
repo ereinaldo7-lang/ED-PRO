@@ -1,0 +1,277 @@
+<section class="business">
+
+
+<span class="badge success">Negócio ativo</span>
+
+
+<div id="businessSummary" class="card summary" hidden>
+
+  <div class="summary-header">
+    <div>
+      <h2 id="summaryName"></h2>
+      <span class="summary-badge">Negócio ativo</span>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+
+    <!-- ================= IDENTIFICAÇÃO LEGAL ================= -->
+
+    <div class="summary-item">
+      <i class="fa-solid fa-user-tie"></i>
+      <div>
+        <span class="label">Responsável</span>
+        <strong id="summaryOwner"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-id-card"></i>
+      <div>
+        <span class="label">NIF</span>
+        <strong id="summaryTaxId"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-file-contract"></i>
+      <div>
+        <span class="label">Registo Comercial</span>
+        <strong id="summaryRegistration"></strong>
+      </div>
+    </div>
+
+    <!-- ================= CONTACTOS ================= -->
+
+    <div class="summary-item">
+      <i class="fa-solid fa-phone"></i>
+      <div>
+        <span class="label">Telefone</span>
+        <strong id="summaryPhone"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-phone-volume"></i>
+      <div>
+        <span class="label">Telefone alternativo</span>
+        <strong id="summaryPhoneAlt"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-envelope"></i>
+      <div>
+        <span class="label">Email</span>
+        <strong id="summaryEmail"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-globe"></i>
+      <div>
+        <span class="label">Website</span>
+        <strong id="summaryWebsite"></strong>
+      </div>
+    </div>
+
+    <!-- ================= LOCALIZAÇÃO ================= -->
+
+    <div class="summary-item">
+      <i class="fa-solid fa-flag"></i>
+      <div>
+        <span class="label">País</span>
+        <strong id="summaryCountry"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-map"></i>
+      <div>
+        <span class="label">Província</span>
+        <strong id="summaryProvince"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-city"></i>
+      <div>
+        <span class="label">Município</span>
+        <strong id="summaryCity"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-location-crosshairs"></i>
+      <div>
+        <span class="label">Bairro</span>
+        <strong id="summaryDistrict"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-mailbox"></i>
+      <div>
+        <span class="label">Código Postal</span>
+        <strong id="summaryPostalCode"></strong>
+      </div>
+    </div>
+
+    <div class="summary-item">
+      <i class="fa-solid fa-location-dot"></i>
+      <div>
+        <span class="label">Endereço</span>
+        <strong id="summaryAddress"></strong>
+      </div>
+    </div>
+
+    <!-- ================= DESCRIÇÃO ================= -->
+
+    <div class="summary-item">
+      <i class="fa-solid fa-align-left"></i>
+      <div>
+        <span class="label">Descrição</span>
+        <strong id="summaryDescription"></strong>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+</div>
+
+></span></p>
+</div>
+
+  <h1>Negócio</h1>
+  <p class="subtitle">Dados principais da empresa</p>
+
+  <form id="businessForm" class="card business-form">
+
+  <div class="form-section">
+    <h3>Informações Gerais</h3>
+
+    <div class="form-grid">
+      <label>
+        Nome do negócio
+        <input type="text" id="businessName" required>
+      </label>
+
+      <label>
+        Responsável
+        <input type="text" id="businessOwner" required>
+      </label>
+
+      <label>
+        NIF / Identificação fiscal
+        <input type="text" id="businessTaxId">
+      </label>
+
+      <label>
+        Nº Registo Comercial
+        <input type="text" id="businessRegistration">
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Contactos</h3>
+
+    <div class="form-grid">
+      <label>
+        Telefone principal
+        <input type="text" id="businessPhone">
+      </label>
+
+      <label>
+        Telefone alternativo
+        <input type="text" id="businessPhoneAlt">
+      </label>
+
+      <label>
+        Email
+        <input type="email" id="businessEmail">
+      </label>
+
+      <label>
+        Website
+        <input type="text" id="businessWebsite">
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Endereço</h3>
+
+    <div class="form-grid">
+      <label>
+        País
+        <input type="text" id="businessCountry">
+      </label>
+
+      <label>
+        Província
+        <input type="text" id="businessProvince">
+      </label>
+
+      <label>
+        Município
+        <input type="text" id="businessCity">
+      </label>
+
+      <label>
+        Bairro
+        <input type="text" id="businessDistrict">
+      </label>
+
+      <label>
+        Rua
+        <input type="text" id="businessAddress">
+      </label>
+
+      <label>
+        Código Postal
+        <input type="text" id="businessPostalCode">
+      </label>
+    </div>
+
+    <label>
+      Descrição
+      <textarea id="businessDescription"></textarea>
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </div>
+
+</form>
+
+
+  <p id="businessStatus" class="status success" hidden>
+  ✔️ Negócio guardado com sucesso
+</p>
+
+<div class="card">
+  <h3>Configurações do Negócio</h3>
+
+  <p class="muted">
+    Estas opções afetam faturação, impostos e relatórios.
+  </p>
+
+  <label>
+    <input type="checkbox" disabled checked>
+    Negócio ativo
+  </label>
+
+  <label>
+    <input type="checkbox" disabled>
+    Multi-empresa (em breve)
+  </label>
+</div>
+
+</section>

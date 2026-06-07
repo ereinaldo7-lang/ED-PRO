@@ -1,0 +1,149 @@
+/* ============================= */
+/* CONTAINER */
+/* ============================= */
+
+.accounting-container{
+  padding:30px;
+  
+  font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;
+
+}
+
+/* ============================= */
+/* TITULOS */
+/* ============================= */
+
+.accounting-container h1{
+  font-size:28px;
+  margin-bottom:25px;
+  font-weight:600;
+}
+
+.accounting-container h2{
+  font-size:20px;
+  margin:30px 0 15px 0;
+  font-weight:600;
+
+}
+
+/* ============================= */
+/* FILTROS */
+/* ============================= */
+
+.accounting-container .accounting-filters{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.accounting-container label{
+  font-size:14px;
+
+}
+
+/* ============================= */
+/* INPUTS */
+/* ============================= */
+
+.accounting-container select,
+.accounting-container input{
+  padding:8px 10px;
+  
+  border-radius:6px;
+  
+  font-size:14px;
+  min-width:140px;
+}
+
+.accounting-container select:focus,
+.accounting-container input:focus{
+  outline:none;
+  
+  box-shadow:0 0 0 2px rgba(37,99,235,0.1);
+}
+
+/* ============================= */
+/* BOTÕES */
+/* ============================= */
+
+.accounting-container button{
+  padding:8px 14px;
+  border-radius:6px;
+  border:none;
+  cursor:pointer;
+  font-size:14px;
+}
+
+
+
+/* ============================= */
+/* TABELAS */
+/* ============================= */
+
+.accounting-container table{
+  width:100%;
+  border-collapse:collapse;
+
+  border-radius:8px;
+  overflow:hidden;
+ 
+}
+
+.accounting-container th{
+ 
+  text-align:left;
+  padding:10px;
+  font-size:13px;
+
+}
+
+.accounting-container td{
+  padding:10px;
+
+  font-size:14px;
+}
+
+
+/* ============================= */
+/* LEDGER */
+/* ============================= */
+
+.accounting-container .ledger-controls{
+  margin-bottom:10px;
+}
+
+.accounting-container .ledger-balances{
+  display:flex;
+  gap:30px;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+/* ============================= */
+/* SEPARADORES */
+/* ============================= */
+
+.accounting-container hr{
+  border:none;
+
+  margin:35px 0;
+}
+
+/* ============================= */
+/* RESPONSIVO */
+/* ============================= */
+
+@media (max-width:768px){
+
+.accounting-container .accounting-filters{
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.accounting-container table{
+  font-size:13px;
+}
+
+}

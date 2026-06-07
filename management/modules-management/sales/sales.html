@@ -1,0 +1,75 @@
+<section class="sales">
+  
+  <button id="goToCashBtn" class="btn-secondary">
+  💰 Ir para Caixa
+</button>
+
+<button id="openCashBtn">Abrir Caixa</button>
+ 
+    <div id="cashPanel" style="margin-top:20px; display:none; border:1px solid #ccc; padding:15px; border-radius:8px;">
+
+  <h3>🧾 Caixa Atual</h3>
+
+  <div id="cashStatus"></div>
+  <div id="cashTotals" style="margin-top:10px;"></div>
+
+  <ul id="cashMovements" style="margin-top:10px;"></ul>
+
+  <button id="closeCashBtn">Fechar Caixa</button>
+
+</div>
+  <h1>Vendas</h1>
+  <p class="subtitle">Registo de vendas por loja</p>
+
+  <form id="saleForm" class="card">
+
+    <label>
+      Loja
+      <select id="storeSelect" required></select>
+    </label>
+
+    
+
+    <label>
+      Item
+      <select id="itemSelect" required></select>
+    </label>
+
+    <label>
+      Quantidade
+      <input type="number" id="quantity" value="1" required />
+    </label>
+
+    <button type="button" id="addItem" class="btn btn-outline">
+      Adicionar item
+    </button>
+
+    <ul id="cart"></ul>
+
+    <h3>Total: <span id="total">0</span></h3>
+
+    <button type="submit" class="btn btn-primary">
+      Finalizar venda
+    </button>
+
+  </form>
+
+  <div class="card">
+    <h3>Vendas da Loja</h3>
+    <table class="wela-table">
+  <thead>
+  <tr>
+    <th>Data</th>
+    <th>Loja</th>
+    <th>Itens</th>
+    <th>Total</th>
+    <th>Estado</th>
+  </tr>
+</thead>
+
+
+      <tbody id="salesTableBody"></tbody>
+    </table>
+  </div>
+
+</section>

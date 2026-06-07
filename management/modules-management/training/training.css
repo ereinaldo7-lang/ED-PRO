@@ -1,0 +1,240 @@
+/* =========================
+   WRAPPER
+========================= */
+
+.training-wrapper{
+  padding:20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.training-header h1,
+.training-header h2{
+  margin-bottom:4px;
+  font-weight:600;
+}
+
+.training-header .subtitle{
+  color:#6b7280;
+  font-size:14px;
+}
+
+/* =========================
+   GRID DE CARDS
+========================= */
+
+.training-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;
+  margin:20px 0;
+}
+
+.training-card{
+  background:#ffffff;
+  border-radius:10px;
+  padding:18px;
+  border:1px solid #e5e7eb;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  gap:10px;
+
+  font-size:14px;
+  cursor:pointer;
+
+  transition:all .2s ease;
+}
+
+.training-card i{
+  font-size:22px;
+  color:#2563eb;
+}
+
+.training-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   METRICS
+========================= */
+
+.training-metrics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;
+  margin:20px 0;
+}
+
+.training-metrics .card{
+  background:#ffffff;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+
+  padding:18px;
+}
+
+.training-metrics .card h3{
+  font-size:13px;
+  color:#6b7280;
+}
+
+.training-metrics .card p{
+  font-size:22px;
+  font-weight:600;
+  margin-top:6px;
+}
+
+/* =========================
+   TABS
+========================= */
+
+.training-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:16px;
+}
+
+.training-tabs button{
+  padding:8px 14px;
+  border:none;
+  background:#f3f4f6;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+
+  transition:all .2s;
+}
+
+.training-tabs button:hover{
+  background:#2563eb;
+  color:white;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:14px;
+}
+
+.table th{
+  text-align:left;
+  font-size:12px;
+  color:#6b7280;
+  padding:10px;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.table td{
+  padding:10px;
+  border-bottom:1px solid #f1f5f9;
+  font-size:14px;
+}
+
+.table tr:hover{
+  background:#f9fafb;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+form input,
+form select,
+form textarea{
+  padding:8px;
+  border:1px solid #d1d5db;
+  border-radius:6px;
+  font-size:13px;
+}
+
+form textarea{
+  width:100%;
+  min-height:70px;
+}
+
+form button{
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+form button:hover{
+  background:#1d4ed8;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status{
+  padding:4px 8px;
+  border-radius:4px;
+  font-size:12px;
+  font-weight:500;
+}
+
+.status.completed{
+  background:#dcfce7;
+  color:#166534;
+}
+
+.status.progress{
+  background:#e0f2fe;
+  color:#0369a1;
+}
+
+.status.pending{
+  background:#fef3c7;
+  color:#92400e;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.progress{
+  width:100%;
+  height:8px;
+  background:#e5e7eb;
+  border-radius:5px;
+  overflow:hidden;
+}
+
+.progress-bar{
+  height:100%;
+  background:#2563eb;
+  width:0%;
+  transition:width .3s ease;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.training-container{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+}

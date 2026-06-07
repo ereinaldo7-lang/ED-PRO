@@ -1,0 +1,245 @@
+<section class="products">
+
+  <h1>Produtos & Serviços</h1>
+  <p class="subtitle">Cada item pertence obrigatoriamente a uma loja</p>
+
+  <!-- ================= FORMULÁRIO ================= -->
+  <form id="productForm" class="card">
+
+    <label>
+      Loja
+      <select id="storeId" required>
+        <option value="">Selecione a loja</option>
+      </select>
+    </label>
+
+    <label>
+      Tipo
+      <select id="itemType">
+        <option value="product">Produto</option>
+        <option value="service">Serviço</option>
+      </select>
+    </label>
+
+    <label>
+      Nome
+      <input type="text" id="name" required />
+    </label>
+
+    <label>
+      Categoria
+      <select id="productCategory">
+        <option value="">Selecione a categoria</option>
+      </select>
+    </label>
+
+    <label>
+      Subcategoria
+      <select id="productSubcategory">
+        <option value="">Selecione a subcategoria</option>
+      </select>
+    </label>
+
+    <label>
+      Descrição
+      <textarea id="description"></textarea>
+    </label>
+
+    <!-- PERFIL DE PREÇO (PREPARADO, NÃO QUEBRA) -->
+  <label>
+  Método de precificação
+  <select id="pricingMode">
+    <option value="manual">Manual</option>
+    <option value="profile">Perfil de preço</option>
+  </select>
+</label>
+
+<!-- PERFIL DE PREÇO -->
+<div id="pricingProfileWrapper" style="display:none;">
+  <label>
+    Perfil de preço
+    <select id="pricingProfileId">
+      <option value="">Selecione o perfil</option>
+    </select>
+  </label>
+</div>
+
+
+    <!-- ================= PREÇOS ================= -->
+    <label>
+      Custo de aquisição
+      <input
+        type="number"
+        id="cost"
+        step="0.01"
+        placeholder="Custo para a empresa"
+      />
+    </label>
+
+    <label>
+      Preço de venda
+      <input type="number" id="price" step="0.01" />
+    </label>
+
+    <label>
+      Lucro unitário
+      <input type="text" id="unitProfit" readonly />
+    </label>
+
+    <!-- ================= IMPOSTO ================= -->
+    <label>
+      Imposto
+      <select id="taxId">
+        <option value="">Sem imposto</option>
+      </select>
+    </label>
+
+    <!-- ================= UNIDADE ================= -->
+    <fieldset class="card">
+      <legend>Unidade & Comercialização</legend>
+
+      <label>
+        Unidade base
+        <select id="unit">
+          <option value="un">Unidade (un)</option>
+          <option value="cx">Caixa (cx)</option>
+          <option value="pct">Pacote (pct)</option>
+          <option value="kg">Quilograma (kg)</option>
+          <option value="l">Litro (L)</option>
+        </select>
+      </label>
+
+      <label>
+        Conversão de unidade
+        <small>Ex: 1 caixa = 12 unidades</small>
+        <input
+          type="number"
+          id="unitConversion"
+          min="1"
+          placeholder="12"
+        />
+      </label>
+
+      <label>
+        Venda fracionada
+        <select id="fractionalSale">
+          <option value="no">Não</option>
+          <option value="yes">Sim</option>
+        </select>
+      </label>
+
+      <label>
+        Quantidade mínima de venda
+        <input type="number" id="minSaleQty" min="1" value="1" />
+      </label>
+    </fieldset>
+
+    <!-- ================= STOCK ================= -->
+   <div id="stockField">
+
+<label>
+  Stock inicial
+  <input type="number" id="stock" value="0" />
+</label>
+
+<label>
+  Lote
+  <input type="text" id="batchNumber" placeholder="Ex: LOTE-001" />
+</label>
+
+<label>
+  Data de validade
+  <input type="date" id="expiryDate" />
+</label>
+
+</div>
+
+    <button type="submit" class="btn btn-primary">
+      Guardar
+    </button>
+
+  </form>
+
+  <!-- ================= LISTA SIMPLES ================= -->
+  <div class="card">
+    <h3>Itens da loja</h3>
+    <ul id="itemsList"></ul>
+  </div>
+
+  <!-- ================= FILTROS ================= -->
+  <div class="card">
+    <h3>Filtros</h3>
+
+    <label >Pesquisar
+    <input type="text" id="searchProduct" placeholder="Digite o nome..." />
+
+    </label>
+    <label>
+      Categoria
+      <select id="filterCategory">
+        <option value="">Todas</option>
+      </select>
+    </label>
+
+    <label>
+      Subcategoria
+      <select id="filterSubcategory">
+        <option value="">Todas</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- ================= TABELA ================= -->
+  <div class="card">
+  <div class="inventory-summary">
+  <div class="kpi">
+    <span class="kpi-label">Valor Total em Stock</span>
+    <span id="totalInventoryValue" class="kpi-value">0,00 Kz</span>
+  </div>
+
+  <div class="kpi">
+    <span class="kpi-label">Total de Produtos</span>
+    <span id="totalProducts" class="kpi-value">0</span>
+  </div>
+
+  <div class="kpi">
+    <span class="kpi-label">Stock Baixo (≤5)</span>
+    <span id="lowStockCount" class="kpi-value">0</span>
+  </div>
+</div>
+
+
+    <h3>Tabela de Itens</h3>
+
+    <table class="wela-table">
+    <thead>
+  <tr>
+    <th data-sort="name">Nome</th>
+    <th>Loja</th>
+    <th>Tipo</th>
+    <th>Categoria</th>
+    <th>Subcategoria</th>
+    <th>Unidade</th>
+    <th>Conversão</th>
+    <th>Fracionado</th>
+    <th>Mín.</th>
+    <th data-sort="stock">Stock</th>
+    <th data-sort="stockValue">Valor em Stock</th>
+    <th data-sort="cost">Custo</th>
+    <th data-sort="price">Preço</th>
+    <th data-sort="profit">Lucro</th>
+    <th>Lote</th>
+    <th>Validade</th>
+    <th>Ações</th>
+  </tr>
+</thead>
+
+
+
+      <tbody id="itemsTableBody">
+        <!-- preenchido via JS -->
+      </tbody>
+    </table>
+  </div>
+
+</section>

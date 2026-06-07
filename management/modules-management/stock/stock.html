@@ -1,0 +1,79 @@
+<section class="stock">
+
+  <h1>Stock</h1>
+  <p class="subtitle">Entradas, saídas e ajustes por produto</p>
+
+  <form id="stockForm" class="card">
+
+    <label>
+      Loja
+      <select id="storeSelect" required></select>
+    </label>
+
+    
+
+    <div class="card">
+  <h3>Resumo de Stock</h3>
+  <table class="wela-table">
+   <thead>
+<tr>
+<th>Produto</th>
+<th>Stock</th>
+<th>Lote</th>
+<th>Validade</th>
+<th>Status</th>
+</tr>
+</thead>
+    <tbody id="stockSummaryBody"></tbody>
+  </table>
+</div>
+
+
+<label>
+      Produto
+      <select id="itemSelect" required></select>
+    </label>
+    
+    <label>
+      Tipo de movimentação
+      <select id="movementType">
+        <option value="entrada">Entrada</option>
+        <option value="saida">Saída</option>
+        <option value="ajuste">Ajuste</option>
+      </select>
+    </label>
+
+    <label>
+      Quantidade
+      <input type="number" id="quantity" required />
+    </label>
+
+    <label>
+      Nota (opcional)
+      <input type="text" id="note" />
+    </label>
+
+    <button type="submit" class="btn btn-primary">
+      Registar movimentação
+    </button>
+
+  </form>
+
+  <div class="card">
+    <h3>Histórico</h3>
+    <table class="wela-table">
+      <thead>
+  <tr>
+    <th>Produto</th>
+    <th>Data</th>
+    <th>Tipo</th>
+    <th>Qtd</th>
+    <th>Nota</th>
+  </tr>
+</thead>
+
+      <tbody id="stockTableBody"></tbody>
+    </table>
+  </div>
+
+</section>

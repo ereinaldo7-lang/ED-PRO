@@ -1,0 +1,82 @@
+<div class="cash-container">
+
+  <div class="cash-header">
+    <h2>💰 Gestão de Caixa</h2>
+
+    <div class="cash-controls">
+      <select id="cashStoreSelect"></select>
+      <button id="openCashBtn" class="btn-success">Abrir Caixa</button>
+      <button id="closeCashBtn" class="btn-danger">Fechar Caixa</button>
+    </div>
+  </div>
+
+  <div class="cash-status-card">
+    <span>Status:</span>
+    <strong id="cashStatus">—</strong>
+  </div>
+
+  <div class="cash-summary">
+
+    <div class="summary-card">
+      <span>Total Entradas</span>
+      <strong id="cashTotal">0.00</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Total Multicaixa</span>
+      <strong id="cashMulticaixa">0.00</strong>
+    </div>
+
+    <div class="summary-card">
+      <span>Total Transferência</span>
+      <strong id="cashTransfer">0.00</strong>
+    </div>
+
+    <div class="summary-card">
+  <span>Total Saídas</span>
+  <strong id="cashSaidas">0.00</strong>
+</div>
+
+<div class="summary-card">
+  <span>Saldo Atual</span>
+  <strong id="cashSaldo">0.00</strong>
+</div>
+
+<div style="margin-top:30px;">
+  <h3>📊 Fluxo Diário</h3>
+<div class="cash-chart-full">
+  <canvas id="cashFlowChart"></canvas>
+</div>
+</div>
+
+<div class="cash-summary" style="margin-top:20px;">
+  <div class="summary-card">
+    <span>Fluxo Geral Entradas</span>
+    <strong id="cashFlowEntradas">0.00</strong>
+  </div>
+
+
+  <div class="summary-card">
+    <span>Fluxo Geral Saídas</span>
+    <strong id="cashFlowSaidas">0.00</strong>
+  </div>
+
+  <div class="summary-card">
+    <span>Fluxo Geral Saldo</span>
+    <strong id="cashFlowSaldo">0.00</strong>
+  </div>
+</div>
+  </div>
+
+  <div class="cash-movements">
+    <h3>Movimentos</h3>
+    <div id="cashMovements"></div>
+  </div>
+
+  <div class="cash-history">
+  <h3>Histórico de Caixas</h3>
+  <div id="cashHistory"></div>
+</div>
+
+
+</div>

@@ -1,0 +1,430 @@
+<h1>Finance</h1>
+
+<button id="go-accounting" class="btn btn-primary">
+  Ir para Contabilidade
+</button>
+
+<label>
+  Loja
+
+  <div class="period-filter">
+  <label>Selecionar Mês:</label>
+  <input type="month" id="period-selector">
+</div>
+
+  <select id="finance-store"></select>
+<button id="toggle-product-list" class="btn-toggle">
+  Mostrar Lista de Produtos
+</button>
+
+<div id="product-list-wrapper" class="hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Tipo</th>
+        <th>Preço atual</th>
+      </tr>
+    </thead>
+    <tbody id="finance-table-body"></tbody>
+  </table>
+</div>
+
+
+<button id="toggle-pricing-profiles" class="btn-toggle">
+  Mostrar Perfis de Preço
+</button>
+
+<section id="pricing-profiles" style="display:none;">
+
+  <h2>Perfis de Preço</h2>
+
+  <label>
+    Nome do perfil
+    <input type="text" id="pp-name" placeholder="Ex: Retalho">
+  </label>
+
+  <label>
+    Percentagem de lucro (%)
+    <input type="number" id="pp-profit" step="0.01">
+  </label>
+
+  <label>
+    Imposto
+    <select id="pp-tax"></select>
+  </label>
+
+  <label>
+    <input type="checkbox" id="pp-tax-included">
+    Preço já inclui imposto
+  </label>
+
+  <button id="btn-save-pricing-profile" class="btn btn-primary">
+    Guardar perfil
+  </button>
+
+  <h3>Perfis existentes</h3>
+  <ul id="pricing-profile-list"></ul>
+
+</section>
+
+
+
+<button class="section-toggle" data-target="finance-summary">
+  Mostrar Resumo Financeiro
+</button>
+
+<div id="finance-summary" style="display:none;">
+  <div class="finance-summary">
+
+    <div class="finance-card operational">
+      <h3>Despesas Operacionais</h3>
+      <p id="total-operational">0</p>
+    </div>
+
+    <div class="finance-card stock">
+      <h3>Investimento em Stock</h3>
+      <p id="total-stock">0</p>
+    </div>
+
+  </div>
+</div>
+
+<button class="section-toggle" data-target="assets-section">
+  Mostrar Ativos
+</button>
+
+<div id="assets-section" style="display:none;">
+  <div class="assets-dashboard">
+
+
+  <div class="asset-card">
+    <h4>Caixa</h4>
+    <p id="asset-cash">0</p>
+  </div>
+
+  <div class="asset-card">
+    <h4>Estoque</h4>
+    <p id="asset-stock">0</p>
+  </div>
+
+  <div class="asset-card total">
+    <h4>Total Ativos</h4>
+    <p id="asset-total">0</p>
+  </div>
+</div>
+</div>
+
+<button class="section-toggle" data-target="balance-section">
+  Mostrar Balanço Patrimonial
+</button>
+
+<div id="balance-section" style="display:none;">
+  <div class="balance-box">
+
+  <div class="balance-section">
+    <h4>Ativos</h4>
+    <p>Total Ativos: <span id="balance-assets">0</span></p>
+  </div>
+
+  <div class="balance-section">
+    <h4>Passivos</h4>
+    <p>Total Passivos: <span id="balance-liabilities">0</span></p>
+  </div>
+
+  <div class="balance-section">
+    <h4>Patrimônio Líquido</h4>
+    <p>Total PL: <span id="balance-equity">0</span></p>
+  </div>
+</div>
+</div>
+
+
+<button class="section-toggle" data-target="cashflow-section">
+  Mostrar Fluxo de Caixa
+</button>
+
+<div id="cashflow-section" style="display:none;">
+<div class="cashflow-box">
+  <h3>Fluxo de Caixa</h3>
+
+  <p>Entradas: <span id="cashflow-in">0</span></p>
+  <p>Saídas: <span id="cashflow-out">0</span></p>
+  <p><strong>Saldo de Caixa: <span id="cashflow-balance">0</span></strong></p>
+</div>
+
+
+
+<div class="stock-analytics-box">
+  <h3>Análise de Estoque</h3>
+
+  <p>Valor Atual do Estoque: <span id="stock-value">0</span></p>
+  <p>CMV Total: <span id="stock-cmv">0</span></p>
+  <p>Giro do Estoque: <span id="stock-turnover">0</span></p>
+  <p>Produtos Parados: <span id="stock-dead">0</span></p>
+</div>
+
+</div>
+
+
+<button class="section-toggle" data-target="kpi-section">
+  Mostrar KPIs
+</button>
+
+<div id="kpi-section" style="display:none;">
+
+<div class="kpi-dashboard">
+
+  <div class="kpi-card">
+    <h4>Margem Bruta</h4>
+    <p id="kpi-gross-margin">0%</p>
+  </div>
+
+  <div class="kpi-card">
+    <h4>Margem Líquida</h4>
+    <p id="kpi-net-margin">0%</p>
+  </div>
+
+  <div class="kpi-card">
+    <h4>Ticket Médio</h4>
+    <p id="kpi-ticket">0</p>
+  </div>
+
+  <div class="kpi-card">
+    <h4>Giro Estoque</h4>
+    <p id="kpi-turnover">0</p>
+  </div>
+
+</div>
+</div>
+
+
+
+<button class="section-toggle" data-target="product-performance-section">
+  Mostrar Performance por Produto
+</button>
+
+<div id="product-performance-section" style="display:none;">
+<div class="product-performance">
+  <h3>Performance por Produto</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Qtd Vendida</th>
+        <th>Receita</th>
+        <th>CMV</th>
+        <th>Lucro</th>
+        <th>Margem %</th>
+      </tr>
+    </thead>
+    <tbody id="product-performance-body"></tbody>
+  </table>
+</div>
+
+<button class="section-toggle" data-target="expiry-risk-section">
+  Mostrar Risco por Validade
+</button>
+
+<div id="expiry-risk-section" style="display:none;">
+  <p>Valor em risco (≤7 dias): 
+    <span id="expiry-risk-value">0</span>
+  </p>
+</div>
+</div>
+
+
+
+<button class="section-toggle" data-target="finance-chart-section">
+  Mostrar Gráfico Financeiro
+</button>
+
+<div id="finance-chart-section" style="display:none;">
+<canvas id="finance-chart" height="120"></canvas>
+<div class="dre-dashboard">
+
+  <div class="dre-card revenue">
+    <h4>Receita</h4>
+    <p id="dre-revenue">0</p>
+  </div>
+
+  <div class="dre-card cmv">
+    <h4>CMV</h4>
+    <p id="dre-cmv">0</p>
+  </div>
+
+  <div class="dre-card gross">
+    <h4>Lucro Bruto</h4>
+    <p id="dre-gross">0</p>
+  </div>
+
+  <div class="dre-card operational">
+    <h4>Despesas Operacionais</h4>
+    <p id="dre-operational">0</p>
+  </div>
+
+  <div class="dre-card net">
+    <h4>Lucro Líquido</h4>
+    <p id="dre-net">0</p>
+  </div>
+</div>
+</div>
+
+<div class="growth-box">
+  <h4>Crescimento Mensal</h4>
+  <div id="monthly-growth" class="growth-value">0%</div>
+</div>
+
+
+
+<button class="section-toggle" data-target="expenses-wrapper">
+  Mostrar Despesas
+</button>
+
+<div id="expenses-wrapper" style="display:none;">
+<canvas id="monthly-performance-chart" height="120"></canvas>
+  <section id="expenses-section">
+
+    <h3>⚠️ Alertas de Despesas</h3>
+<div id="expense-alerts"></div>
+<hr>
+
+  <h3>Adicionar Despesa</h3>
+
+<div class="expense-form-box">
+
+  <div class="expense-mode">
+    <label>
+      <input type="radio" name="expense-mode" value="fixed" checked>
+      Despesa Fixa
+    </label>
+
+    <label>
+      <input type="radio" name="expense-mode" value="variable">
+      Despesa Variável
+    </label>
+  </div>
+
+  <label>Categoria</label>
+  <select id="expense-category">
+    <option value="rent">Renda</option>
+    <option value="salary">Salários</option>
+    <option value="electricity">Electricidade</option>
+    <option value="water">Água</option>
+    <option value="internet">Internet</option>
+    <option value="marketing">Marketing</option>
+    <option value="other">Outro</option>
+  </select>
+
+  <label>Nome</label>
+  <input type="text" id="expense-name">
+
+  <label>Valor</label>
+  <input type="number" id="expense-amount">
+
+  <label>Anexar Documento</label>
+<input type="file" id="expense-document" accept="image/*,application/pdf">
+
+  <label>Data de Vencimento</label>
+  <input type="date" id="expense-due-date">
+
+  <label>Repetição (apenas fixas)</label>
+  <select id="expense-repeat">
+    <option value="0">Sem repetir</option>
+    <option value="1">Mensal</option>
+    <option value="3">Trimestral</option>
+    <option value="6">Semestral</option>
+    <option value="12">Anual</option>
+  </select>
+
+  <button id="btn-add-expense">Adicionar</button>
+
+</div>
+
+<hr>
+
+<h3>📌 Despesas Fixas (Programadas)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Valor</th>
+      <th>Vencimento</th>
+      <th>Status</th>
+      <th>Frequência</th>
+      <th>Ações</th>
+      <th>Documento</th>
+    </tr>
+  </thead>
+  <tbody id="table-fixed"></tbody>
+</table>
+
+<hr>
+
+<h3>📌 Despesas Variáveis (Programadas)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Valor</th>
+      <th>Vencimento</th>
+      <th>Status</th>
+      <th>Ações</th>
+      <th>Documento</th>
+    </tr>
+  </thead>
+  <tbody id="table-variable"></tbody>
+</table>
+
+<hr>
+
+<h3>📌 Despesas Operacionais (Pagas)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Valor</th>
+      <th>Data</th>
+      <th>Documento</th>
+    </tr>
+  </thead>
+  <tbody id="table-operational"></tbody>
+</table>
+
+<hr>
+
+<h3>📌 Investimento em Stock</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Valor</th>
+      <th>Data</th>
+      <th>Documento</th>
+    </tr>
+  </thead>
+  <tbody id="table-stock"></tbody>
+</table>
+
+
+<hr>
+
+<div class="expenses-totals-box">
+  <h3>Resumo de Despesas</h3>
+
+  <p><strong>Total a Pagar:</strong> 
+    <span id="expense-total-to-pay">0</span> €
+  </p>
+
+  <p><strong>Total Pago:</strong> 
+    <span id="expense-total-paid">0</span> €
+  </p>
+
+<p><strong>Total Mensal Fixas:</strong> 
+  <span id="expense-fixed-monthly">0</span> €
+</p>
+</div>
+</section>
+  
+</div>

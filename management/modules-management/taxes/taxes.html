@@ -1,0 +1,28 @@
+<section class="card">
+  <h2>Impostos</h2>
+
+  <form id="taxForm">
+    <label>
+      Nome do imposto
+      <input type="text" id="taxName" required />
+    </label>
+
+    <label>
+      Taxa (%)
+      <input type="number" id="taxRate" step="0.01" />
+    </label>
+
+    <label>
+      Tipo
+      <select id="taxKind">
+        <option value="vat">IVA</option>
+        <option value="sales">Venda</option>
+        <option value="none">Isento</option>
+      </select>
+    </label>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+  </form>
+
+  <ul id="taxList"></ul>
+</section>

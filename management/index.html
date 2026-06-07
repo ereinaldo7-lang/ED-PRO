@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  
+  <meta charset="UTF-8">
+  <title>Pro Management</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="/styles/base.css">
+  <link rel="stylesheet" href="/styles/management.css">
+  <link rel="stylesheet" href="/modules/warehouse/warehouse.css">
+  <link rel="stylesheet" href="/modules/training/training.css">
+  <link rel="stylesheet" href="/modules/accounting/accounting.css">
+  <link rel="stylesheet" href="/modules/org/org.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/modules/users/users.css">
+</head>
+
+<body>
+
+
+
+<header class="wela-header">
+
+    <button onclick="logout()">
+Terminar Sessão
+</button>
+
+<div class="global-search">
+
+  <i class="fa-solid fa-magnifying-glass"></i>
+
+  <input
+    type="text"
+    id="globalSearchInput"
+    placeholder="Pesquisar no Wela..."
+  >
+
+</div>
+
+<div id="globalSearchResults" class="search-results"></div>
+  
+  <button id="backButton" class="btn btn-outline">
+  <i class="fa-solid fa-arrow-left"></i>
+</button>
+
+
+
+  <div class="logo">
+    <i class="fa-solid fa-chart-line"></i>
+    <span>Pro</span><strong>Gestor</strong>
+  </div>
+
+  <nav class="main-nav">
+    <button data-route="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</button>
+    <button data-route="business"><i class="fa-solid fa-briefcase"></i> Negócio</button>
+    <button data-route="stores"><i class="fa-solid fa-store"></i> Lojas</button>
+    <button data-route="stock"><i class="fa-solid fa-warehouse"></i> Stock</button>
+    <button data-route="sales"><i class="fa-solid fa-cart-shopping"></i> Vendas</button>
+    <button data-route="settings"><i class="fa-solid fa-gear"></i> Configurações</button>
+    <button data-route="taxes"><i class="fa-solid fa-percent"></i> Impostos</button>
+    <button class="main-module-btn" data-route="hr">
+  <i class="fa-solid fa-users"></i>
+  <span>Recursos Humanos</span>
+</button>
+<button class="main-module-btn" data-route="tasks">
+  <i class="fa-solid fa-list-check"></i>
+  <span>Gestão de Tarefas</span>
+</button>
+<button class="main-module-btn" data-route="calendar">
+  <i class="fa-solid fa-calendar-days"></i>
+  <span>Agenda Geral</span>
+</button>
+<button class="main-module-btn" data-route="orders">
+  <i class="fa-solid fa-truck"></i>
+  <span>Encomendas</span>
+</button>
+<button class="main-module-btn" data-route="warehouse">
+  <i class="fa-solid fa-warehouse"></i>
+  <span>Gestão de Armazém</span>
+</button>
+<button class="main-module-btn" data-route="training">
+  <i class="fa-solid fa-graduation-cap"></i>
+  <span>Formação</span>
+</button>
+<button class="main-module-btn" data-route="org">
+  <i class="fa-solid fa-sitemap"></i>
+  <span>Estrutura Organizacional</span>
+</button>
+<button class="main-module-btn" data-route="ai">
+  <i class="fa-solid fa-brain"></i>
+  <span>Inteligência Artificial</span>
+</button>
+    <button data-route="finance"><i class="fa-solid fa-coins"></i> Financeiro</button>
+  </nav>
+
+  <button class="main-module-btn" data-route="users">
+  <i class="fa-solid fa-user-shield"></i>
+  <span>Utilizadores</span>
+</button>
+
+</header>
+
+<main id="app"></main>
+
+<footer class="wela-footer">
+  <small>© ED-Pro — Offline First</small>
+</footer>
+
+<button type="button"id="toggleCalculator" class="calc-toggle">
+  <i class="fa-solid fa-calculator"></i>
+</button>
+
+<div id="calculatorPanel" class="calculator hidden">
+
+  <h3>Business Calculator</h3>
+
+  <div class="calc-section">
+    <label>Receita</label>
+    <input type="number" id="calcRevenue">
+  </div>
+
+  <div class="calc-section">
+    <label>Custos</label>
+    <input type="number" id="calcCosts">
+  </div>
+
+  <div class="calc-section">
+    <label>Investimento</label>
+    <input type="number" id="calcInvestment">
+  </div>
+
+  <button id="calcProfit">Calcular</button>
+
+  <div class="calc-result">
+    <p>Lucro: <span id="profitResult">0</span></p>
+    <p>Margem: <span id="marginResult">0%</span></p>
+    <p>ROI: <span id="roiResult">0%</span></p>
+  </div>
+
+</div>
+
+<script type="module" src="../core/router.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<button id="themeToggle" class="btn btn-outline">
+  <i class="fa-solid fa-moon" id="themeIcon"></i>
+</button>
+
+<script>
+  const toggle = document.getElementById("themeToggle");
+  const html = document.documentElement;
+  const icon = document.getElementById("themeIcon");
+
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) {
+    html.setAttribute("data-theme", savedTheme);
+    icon.className = savedTheme === "dark"
+      ? "fa-solid fa-sun"
+      : "fa-solid fa-moon";
+  }
+
+  toggle.onclick = () => {
+    const current = html.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+
+    icon.className = next === "dark"
+      ? "fa-solid fa-sun"
+      : "fa-solid fa-moon";
+  };
+</script>
+
+
+<script type="module">
+  import { goBack } from "../core/router.js";
+
+  const backBtn = document.getElementById("backButton");
+
+  if (backBtn) {
+    backBtn.onclick = () => goBack();
+  }
+</script>
+
+<script>
+
+const calcToggle = document.getElementById("toggleCalculator");
+const calcPanel = document.getElementById("calculatorPanel");
+
+if (calcToggle) {
+  calcToggle.onclick = () => {
+    calcPanel.classList.toggle("hidden");
+  };
+}
+
+const calcBtn = document.getElementById("calcProfit");
+
+if (calcBtn) {
+  calcBtn.onclick = () => {
+
+    const revenue = Number(document.getElementById("calcRevenue").value) || 0;
+    const costs = Number(document.getElementById("calcCosts").value) || 0;
+    const investment = Number(document.getElementById("calcInvestment").value) || 0;
+
+    const profit = revenue - costs;
+    const margin = revenue ? (profit / revenue) * 100 : 0;
+    const roi = investment ? (profit / investment) * 100 : 0;
+
+    document.getElementById("profitResult").textContent = profit.toFixed(2);
+    document.getElementById("marginResult").textContent = margin.toFixed(2) + "%";
+    document.getElementById("roiResult").textContent = roi.toFixed(2) + "%";
+
+  };
+}
+
+if(
+localStorage.getItem("logged")
+!=="true"
+){
+
+window.location.href="../index.html";
+
+}
+
+function logout(){
+
+localStorage.removeItem(
+"logged"
+);
+
+window.location.href=
+"../index.html";
+
+}
+const role =
+localStorage.getItem("userRole");
+
+const userPermissions =
+JSON.parse(
+localStorage.getItem("userPermissions")
+) || [];
+
+if(role !== "Administrador"){
+
+document
+.querySelectorAll("[data-route]")
+.forEach(btn => {
+
+const route =
+btn.dataset.route;
+
+if(
+!userPermissions.includes(route)
+){
+
+btn.style.display = "none";
+
+}
+
+});
+
+}
+
+</script>
+</body>
+</html>

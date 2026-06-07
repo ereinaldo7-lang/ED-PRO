@@ -1,0 +1,32 @@
+<section class="categories">
+
+  <h1>Categorias</h1>
+  <p class="subtitle">Categorias e subcategorias de produtos</p>
+
+  <form id="categoryForm" class="card">
+    <label>
+      Nome da categoria
+      <input type="text" id="categoryName" required />
+    </label>
+
+    <label>
+      Categoria pai
+      <select id="parentCategory">
+        <option value="">Categoria principal</option>
+      </select>
+    </label>
+
+    <button type="submit" class="btn btn-primary">Guardar categoria</button>
+  </form>
+
+ 
+    <h3>Lista de categorias</h3>
+
+   <div class="card">
+  <h3>Categorias</h3>
+  <ul id="categoriesTree"></ul>
+</div>
+
+
+</section>
+

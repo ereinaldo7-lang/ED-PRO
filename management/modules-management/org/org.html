@@ -1,0 +1,102 @@
+<section class="org-wrapper">
+
+  <div class="org-header">
+    <h2>Estrutura Organizacional</h2>
+    <p>Departamentos, cargos e hierarquia interna</p>
+  </div>
+
+  <div class="org-grid">
+
+    <button class="org-card" data-org="departments">
+      <i class="fa-solid fa-building"></i>
+      <span>Departamentos</span>
+    </button>
+
+    <button class="org-card" data-org="positions">
+      <i class="fa-solid fa-user-tie"></i>
+      <span>Cargos</span>
+    </button>
+
+    <button class="org-card" data-org="hierarchy">
+      <i class="fa-solid fa-diagram-project"></i>
+      <span>Hierarquia</span>
+    </button>
+
+    <button class="org-card" data-org="permissions">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Permissões</span>
+    </button>
+
+  </div>
+
+</section>
+
+
+<section class="org-container">
+
+  <h1>Estrutura Organizacional</h1>
+
+  <div class="org-grid">
+
+    <div class="card">
+      <h2>Departamentos</h2>
+      <form id="departmentForm">
+        <input type="text" id="deptName" placeholder="Nome do Departamento" required />
+        <textarea id="deptDesc" placeholder="Descrição"></textarea>
+        <button type="submit">Adicionar</button>
+      </form>
+      <ul id="departmentList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Cargos</h2>
+      <form id="positionForm">
+        <input type="text" id="positionName" placeholder="Nome do Cargo" required />
+        <select id="positionDept"></select>
+        <textarea id="positionDesc" placeholder="Descrição"></textarea>
+        <button type="submit">Adicionar</button>
+      </form>
+      <ul id="positionList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Colaboradores</h2>
+     <form id="employeeForm">
+
+  <select id="employeeSelect" required>
+    <option value="">Selecionar colaborador</option>
+  </select>
+
+  <select id="employeePosition" required>
+    <option value="">Selecionar cargo</option>
+  </select>
+
+  <select id="employeeSupervisor">
+    <option value="">Sem Supervisor</option>
+  </select>
+
+  <button type="submit">Definir Cargo</button>
+
+</form>
+
+      <label>Filtrar por Departamento:</label>
+      <select id="filterDept">
+        <option value="">Todos</option>
+      </select>
+
+      <ul id="employeeList"></ul>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h2>Hierarquia</h2>
+    <div id="orgTree" class="org-tree"></div>
+  </div>
+
+  <div class="card">
+    <h2>Estatísticas</h2>
+    <div id="orgStats"></div>
+  </div>
+
+</section>

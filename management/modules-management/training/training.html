@@ -1,0 +1,179 @@
+<section class="training-wrapper">
+
+  <div class="training-header">
+    <h2>Área de Formação</h2>
+    <p>Capacitação, cursos internos e desenvolvimento profissional</p>
+  </div>
+
+  <div class="training-grid">
+
+    <button class="training-card" data-training="courses">
+      <i class="fa-solid fa-book"></i>
+      <span>Cursos</span>
+    </button>
+
+    <button class="training-card" data-training="enrollments">
+      <i class="fa-solid fa-user-check"></i>
+      <span>Inscrições</span>
+    </button>
+
+    <button class="training-card" data-training="evaluations">
+      <i class="fa-solid fa-clipboard-check"></i>
+      <span>Avaliações</span>
+    </button>
+
+    <button class="training-card" data-training="certificates">
+      <i class="fa-solid fa-certificate"></i>
+      <span>Certificados</span>
+    </button>
+
+  </div>
+
+</section>
+
+
+<section class="training-container">
+
+  <header class="training-header">
+    <h1>Formação & Desenvolvimento</h1>
+    <p class="subtitle">Gestão de Capacitação Profissional</p>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="training-metrics">
+
+    <div class="card">
+      <h3>Total Cursos</h3>
+      <p id="metricCourses">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Colaboradores Inscritos</h3>
+      <p id="metricEnrollments">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Certificações Emitidas</h3>
+      <p id="metricCertificates">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Taxa de Conclusão (%)</h3>
+      <p id="metricCompletion">0%</p>
+    </div>
+
+  </section>
+
+  <!-- TABS -->
+  <nav class="training-tabs">
+    <button data-tab="courses">Cursos</button>
+    <button data-tab="enrollments">Inscrições</button>
+    <button data-tab="progress">Progresso</button>
+    <button data-tab="certificates">Certificações</button>
+    <button data-tab="history">Histórico</button>
+  </nav>
+
+  <!-- CURSOS -->
+  <section class="tab-content" id="tab-courses">
+
+    <form id="courseForm">
+      <input type="hidden" id="courseId"/>
+
+      <input type="text" id="courseTitle" placeholder="Nome do Curso" required />
+      <textarea id="courseDescription" placeholder="Descrição"></textarea>
+
+      <select id="courseType">
+        <option value="interno">Interno</option>
+        <option value="externo">Externo</option>
+        <option value="online">Online</option>
+      </select>
+
+      <input type="number" id="courseDuration" placeholder="Duração (horas)" min="1" />
+      <button type="submit">Salvar Curso</button>
+    </form>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Tipo</th>
+          <th>Duração</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="courseTable"></tbody>
+    </table>
+
+  </section>
+
+  <!-- INSCRIÇÕES -->
+  <section class="tab-content" id="tab-enrollments">
+
+    <form id="enrollmentForm">
+      <select id="enrollmentEmployee" required></select>
+      <select id="enrollmentCourse" required></select>
+      <button type="submit">Inscrever</button>
+    </form>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Colaborador</th>
+          <th>Curso</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="enrollmentTable"></tbody>
+    </table>
+
+  </section>
+
+  <!-- PROGRESSO -->
+  <section class="tab-content" id="tab-progress">
+
+    <form id="progressForm">
+      <select id="progressEnrollment" required></select>
+      <input type="number" id="progressPercent" min="0" max="100" placeholder="% Concluído"/>
+      <button type="submit">Atualizar Progresso</button>
+    </form>
+
+  </section>
+
+  <!-- CERTIFICADOS -->
+  <section class="tab-content" id="tab-certificates">
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Colaborador</th>
+          <th>Curso</th>
+          <th>Data</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="certificateTable"></tbody>
+    </table>
+
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section class="tab-content" id="tab-history">
+
+    <select id="historyEmployee"></select>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Curso</th>
+          <th>Status</th>
+          <th>Progresso</th>
+          <th>Conclusão</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable"></tbody>
+    </table>
+
+  </section>
+
+</section>

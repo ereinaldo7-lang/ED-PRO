@@ -1,0 +1,49 @@
+<section class="hr-performance-container">
+
+<h1>Avaliação de Desempenho</h1>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Nova Avaliação</h2>
+
+<form id="performanceForm">
+
+<select id="employeeSelect" required>
+<option value="">Selecionar colaborador</option>
+</select>
+
+<input type="text" id="evaluationPeriod" placeholder="Período (Ex: 2026 Q1)" required>
+
+<input type="number" id="performanceScore" placeholder="Pontuação (0-100)" required>
+
+<textarea id="performanceGoals" placeholder="Metas definidas"></textarea>
+
+<textarea id="managerFeedback" placeholder="Feedback do gestor"></textarea>
+
+<button type="submit">Guardar Avaliação</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Histórico de Avaliações</h2>
+
+<ul id="performanceList"></ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Estatísticas</h2>
+
+<div id="performanceStats"></div>
+
+</div>
+
+</section>

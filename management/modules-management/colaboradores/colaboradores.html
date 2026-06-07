@@ -1,0 +1,159 @@
+<section class="employees-wrapper">
+
+  <div class="employees-header">
+    <div>
+      <h2>Colaboradores</h2>
+      <p>Gestão completa de recursos humanos</p>
+    </div>
+    <button id="addEmployeeBtn" class="primary">
+      Novo Colaborador
+    </button>
+  </div>
+
+  <div class="employees-filters">
+    <input type="text" id="searchEmployee" placeholder="Pesquisar colaborador..." />
+    <select id="filterStatus">
+      <option value="">Todos</option>
+      <option value="active">Ativos</option>
+      <option value="suspended">Suspensos</option>
+      <option value="terminated">Terminados</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="wela-table">
+      <thead>
+        <tr>
+          <th>Nº</th>
+          <th>Nome</th>
+          <th>Cargo</th>
+          <th>Departamento</th>
+          <th>Salário</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="employeesBody">
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- MODAL -->
+<div id="employeeModal" class="modal hidden">
+  <div class="modal-content large">
+
+    <h3>Novo Colaborador</h3>
+
+    <h4>Informação Pessoal</h4>
+    <div class="form-grid">
+      <input id="empFullName" placeholder="Nome completo" />
+      <input id="empBirthDate" type="date" />
+      <select id="empGender">
+        <option value="">Género</option>
+        <option value="male">Masculino</option>
+        <option value="female">Feminino</option>
+      </select>
+      <input id="empNationality" placeholder="Nacionalidade" />
+      <input id="empNif" placeholder="NIF" />
+      <input id="empSocialSecurity" placeholder="Nº Segurança Social" />
+      <input id="empIdNumber" placeholder="Nº Documento Identificação" />
+      <input id="empIdValidity" type="date" />
+    </div>
+
+    <h4>Contactos</h4>
+    <div class="form-grid">
+      <input id="empPhone" placeholder="Telefone" />
+      <input id="empEmail" placeholder="Email" />
+      <input id="empAddress" placeholder="Morada" />
+      <input id="empEmergency" placeholder="Contacto de emergência" />
+    </div>
+
+    <h4>Informação Contratual</h4>
+    <div class="form-grid">
+      <select id="empContractType">
+        <option value="">Tipo de contrato</option>
+        <option value="permanent">Efetivo</option>
+        <option value="fixed">Termo certo</option>
+        <option value="internship">Estágio</option>
+        <option value="freelancer">Prestação de serviços</option>
+      </select>
+      <input id="empAdmissionDate" type="date" />
+      <input id="empEndDate" type="date" />
+      <input id="empRole" placeholder="Cargo" />
+      <input id="empDepartment" placeholder="Departamento" />
+      <input id="empSalary" type="number" placeholder="Salário base" />
+      <select id="empWorkRegime">
+        <option value="">Regime de trabalho</option>
+        <option value="full-time">Full-time</option>
+        <option value="part-time">Part-time</option>
+        <option value="shift">Turnos</option>
+
+        <!-- EMPLOYEE PROFILE PANEL -->
+<div id="employeeProfilePanel" class="profile-panel hidden">
+  <div class="profile-header">
+    <h3 id="profileName">Perfil do Colaborador</h3>
+    <button id="closeProfile">Fechar</button>
+  </div>
+
+  <div class="profile-body">
+
+    <div class="profile-section">
+      <h4>Informação Pessoal</h4>
+      <p><strong>NIF:</strong> <span id="profileNif"></span></p>
+      <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+      <p><strong>Telefone:</strong> <span id="profilePhone"></span></p>
+      <p><strong>Morada:</strong> <span id="profileAddress"></span></p>
+    </div>
+
+    <div class="profile-section">
+      <h4>Informação Contratual</h4>
+      <p><strong>Cargo:</strong> <span id="profileRole"></span></p>
+      <p><strong>Departamento:</strong> <span id="profileDepartment"></span></p>
+      <p><strong>Salário Base:</strong> <span id="profileSalary"></span></p>
+      <p><strong>Tipo Contrato:</strong> <span id="profileContract"></span></p>
+      <p><strong>Status:</strong> <span id="profileStatus"></span></p>
+    </div>
+
+    <div class="profile-section">
+      <h4>Assiduidade</h4>
+      <p><strong>Horas Mensais Esperadas:</strong> <span id="profileHours"></span></p>
+      <p><strong>Taxa Hora Extra:</strong> <span id="profileOvertime"></span></p>
+    </div>
+
+    <div class="profile-section">
+      <h4>Desempenho</h4>
+      <p><strong>Última Avaliação:</strong> <span id="profileScore"></span></p>
+      <p><strong>Elegível para Promoção:</strong> <span id="profilePromotion"></span></p>
+    </div>
+
+  </div>
+</div>
+      </select>
+    </div>
+
+    <!-- PAINEL PERFIL COLABORADOR -->
+<div id="employeeProfilePanel" class="profile-panel hidden">
+  <div class="profile-header">
+    <h3 id="profileName">Perfil</h3>
+    <button id="closeProfile">Fechar</button>
+  </div>
+
+  <div class="profile-body">
+    <p><strong>NIF:</strong> <span id="profileNif"></span></p>
+    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+    <p><strong>Telefone:</strong> <span id="profilePhone"></span></p>
+    <p><strong>Cargo:</strong> <span id="profileRole"></span></p>
+    <p><strong>Departamento:</strong> <span id="profileDepartment"></span></p>
+    <p><strong>Salário:</strong> <span id="profileSalary"></span></p>
+  </div>
+</div>
+
+    <div class="modal-actions">
+      <button id="saveEmployee" class="primary">Guardar</button>
+      <button id="closeModal">Cancelar</button>
+    </div>
+
+  </div>
+</div>

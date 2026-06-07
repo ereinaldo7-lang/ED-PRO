@@ -1,0 +1,37 @@
+<section class="sale-details">
+
+    <div style="background:#2f4e87;color:white;padding:12px;margin-bottom:12px">
+  DETALHES DA VENDA — MÓDULO CARREGADO
+</div>
+
+  <h1>Detalhes da Venda</h1>
+
+  <div class="card">
+    <p><strong>Loja:</strong> <span id="saleStore"></span></p>
+    <p><strong>Data:</strong> <span id="saleDate"></span></p>
+    <p><strong>Total:</strong> <span id="saleTotal"></span></p>
+  </div>
+
+  <div class="card">
+    <h3>Itens vendidos</h3>
+
+    <table class="wela-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Preço</th>
+          <th>Qtd</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="saleItemsBody"></tbody>
+    </table>
+  </div>
+
+
+
+</section>
+
+<button id="generateInvoice" class="btn-primary">
+  Emitir Fatura
+</button>

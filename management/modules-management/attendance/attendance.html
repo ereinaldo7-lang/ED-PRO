@@ -1,0 +1,67 @@
+<section class="attendance-wrapper">
+
+  <div class="attendance-header">
+    <h2>Assiduidade</h2>
+    <p>Controlo de presenças, faltas e horas trabalhadas</p>
+  </div>
+
+  <!-- CONTROLOS -->
+  <div class="attendance-controls">
+
+    <select id="attendanceEmployee"></select>
+
+    <select id="attendanceMonth"></select>
+    <select id="attendanceYear"></select>
+
+    <button id="clockInBtn" class="btn-success">Entrada</button>
+    <button id="clockOutBtn" class="btn-warning">Saída</button>
+
+  </div>
+
+  <!-- RESUMO DO COLABORADOR -->
+  <div class="attendance-summary">
+
+    <div class="card">
+      <h4>Total Horas Trabalhadas</h4>
+      <p id="totalWorkedHours">0h</p>
+    </div>
+
+    <div class="card">
+      <h4>Horas Extra</h4>
+      <p id="totalOvertime">0h</p>
+    </div>
+
+    <div class="card">
+      <h4>Faltas</h4>
+      <p id="totalAbsences">0</p>
+    </div>
+
+    <div class="card">
+      <h4>Atrasos</h4>
+      <p id="totalDelays">0</p>
+    </div>
+
+  </div>
+
+  <!-- TABELA DIÁRIA -->
+  <div class="attendance-table-wrapper">
+    <table class="attendance-table">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Entrada</th>
+          <th>Saída</th>
+          <th>Horas</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="attendanceTableBody"></tbody>
+    </table>
+  </div>
+
+</section>
+
+<script type="module">
+  import { init } from "./attendance.js";
+  init();
+</script>

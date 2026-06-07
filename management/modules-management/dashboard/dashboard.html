@@ -1,0 +1,90 @@
+<section class="dashboard-container">
+  <h1>Visão Geral</h1>
+  <p class="subtitle">Resumo do seu negócio</p>
+
+
+<section class="dashboard-metrics">
+
+  <div class="card">
+    <h3>Total de Vendas</h3>
+    <p id="metricSales">0</p>
+  </div>
+
+  <div class="card">
+    <h3>Faturação Total</h3>
+    <p id="metricRevenue">0</p>
+  </div>
+
+  <div class="card">
+    <h3>Faturas Emitidas</h3>
+    <p id="metricInvoices">0</p>
+  </div>
+
+  <div class="card">
+    <h3>Stock Baixo</h3>
+    <ul id="metricLowStock"></ul>
+  </div>
+
+
+<div class="card">
+  <label>
+    Loja
+    <select id="dashboardStore"></select>
+  </label>
+</div>
+
+
+
+<span id="dashboardPeriod" class="chart-period"></span>
+
+ <div class="dashboard-charts">
+
+  <!-- VENDAS POR MÊS -->
+  <div class="chart-card">
+    <h3>Vendas por Mês</h3>
+    <p class="chart-description">
+      Evolução da faturação mensal.
+    </p>
+    <canvas id="salesByMonthChart"></canvas>
+  </div>
+
+  <!-- PRODUTOS MAIS VENDIDOS -->
+  <div class="chart-card">
+    <h3>Produtos Mais Vendidos</h3>
+    <p class="chart-description">
+      Produtos com maior quantidade vendida.
+    </p>
+    <canvas id="topProductsChart"></canvas>
+    <ul id="topProductsLegend" class="chart-legend"></ul>
+  </div>
+
+  <!-- STOCK POR CATEGORIA -->
+  <div class="chart-card">
+    <h3>Stock por Categoria</h3>
+    <p class="chart-description">
+      Distribuição do stock por categoria.
+    </p>
+    <canvas id="stockByCategoryChart"></canvas>
+  </div>
+
+  <!-- RECEITA VS CUSTO -->
+  <div class="chart-card">
+    <h3>Receita vs Custo</h3>
+    <p class="chart-description">
+      Comparação entre receita total e custo total.
+    </p>
+    <canvas id="revenueVsCostChart"></canvas>
+  </div>
+
+  <div class="card">
+  <h3>Lucro Líquido</h3>
+  <p id="metricProfit">0,00</p>
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+</section>

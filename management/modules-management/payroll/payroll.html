@@ -1,0 +1,73 @@
+<section class="payroll-wrapper">
+
+  <div class="payroll-header">
+    <h2>Folha Salarial</h2>
+    <p>Processamento e gestão mensal de salários</p>
+  </div>
+
+  <!-- PERÍODO -->
+  <div class="payroll-actions">
+    <div class="period-selector">
+      <select id="payrollMonth"></select>
+      <select id="payrollYear"></select>
+    </div>
+
+    <button id="generatePayrollBtn" class="btn-primary">
+      Gerar Folha
+    </button>
+  </div>
+
+  <!-- RESUMO GLOBAL -->
+  <div class="payroll-summary">
+
+    <div class="card">
+      <h4>Total Bruto</h4>
+      <p id="totalGross">0,00 €</p>
+    </div>
+
+    <div class="card">
+      <h4>Total Descontos</h4>
+      <p id="totalDeductions">0,00 €</p>
+    </div>
+
+    <div class="card">
+      <h4>Total Líquido</h4>
+      <p id="totalNet">0,00 €</p>
+    </div>
+
+    <div class="card">
+      <h4>Custo Total Empresa</h4>
+      <p id="totalCompanyCost">0,00 €</p>
+    </div>
+
+  </div>
+
+  <!-- TABELA DETALHADA -->
+  <div class="payroll-table-wrapper">
+    <table class="payroll-table">
+      <thead>
+        <tr>
+          <th>Colaborador</th>
+          <th>Salário Base</th>
+          <th>Bónus</th>
+          <th>Horas Extra</th>
+          <th>Subsídio Alimentação</th>
+          <th>Bruto</th>
+          <th>SS (Trab.)</th>
+          <th>IRS</th>
+          <th>Total Descontos</th>
+          <th>Líquido</th>
+          <th>SS (Empresa)</th>
+          <th>Custo Empresa</th>
+        </tr>
+      </thead>
+      <tbody id="payrollTableBody"></tbody>
+    </table>
+  </div>
+
+</section>
+
+<script type="module">
+  import { init } from "./payroll.js";
+  init();
+</script>

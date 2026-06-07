@@ -1,0 +1,469 @@
+<section class="storefront-builder">
+
+<header class="builder-header">
+  <h1>Construtor de Página do Negócio</h1>
+  <p>Crie a página pública da sua empresa</p>
+</header>
+
+<div class="builder-controls">
+
+<label>Tipo de Negócio</label>
+
+<select id="businessType">
+   <option value="">Selecionar</option>
+   <option value="store">Loja</option>
+   <option value="restaurant">Restaurante</option>
+   <option value="canteen">Cantina</option>
+   <option value="barbershop">Barbearia</option>
+   <option value="beauty">Salão de Beleza</option>
+   <option value="academy">Centro de Formação</option>
+   <option value="services">Serviços</option>
+</select>
+
+</div>
+
+<div id="storefrontPreview" class="storefront-preview">
+
+<p class="preview-placeholder">
+Selecione um tipo de negócio para gerar a página
+</p>
+
+</div>
+
+</section>
+
+
+<section class="storefront-page">
+
+  <!-- ============================= -->
+  <!-- CABEÇALHO DA LOJA -->
+  <!-- ============================= -->
+
+  <header class="store-header">
+
+    <div class="store-cover">
+      <img id="storeBanner" src="" alt="Imagem da loja">
+    </div>
+
+    <div class="store-info">
+      <h1 id="storeName">Nome da Loja</h1>
+      <p id="storeDescription">
+        Descrição da loja ou do negócio.
+      </p>
+
+      <div class="store-meta">
+
+        <div class="meta-item">
+          <strong>Categoria:</strong>
+          <span id="storeCategory"></span>
+        </div>
+
+        <div class="meta-item">
+          <strong>Localização:</strong>
+          <span id="storeLocation"></span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ============================= -->
+  <!-- CONTATOS -->
+  <!-- ============================= -->
+
+  <section class="store-contacts">
+
+    <h2>Contactos</h2>
+
+    <div class="contact-grid">
+
+      <div class="contact-item">
+        <strong>Telefone</strong>
+        <p id="storePhone"></p>
+      </div>
+
+      <div class="contact-item">
+        <strong>Email</strong>
+        <p id="storeEmail"></p>
+      </div>
+
+      <div class="contact-item">
+        <strong>Website</strong>
+        <p id="storeWebsite"></p>
+      </div>
+
+      <div class="contact-item">
+        <strong>Endereço</strong>
+        <p id="storeAddress"></p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================= -->
+  <!-- LOCALIZAÇÃO (MAPA FUTURO) -->
+  <!-- ============================= -->
+
+  <section class="store-location">
+
+    <h2>Localização</h2>
+
+    <div class="map-container">
+      <div id="storeMap">
+        <!-- mapa ou coordenadas depois -->
+      </div>
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================= -->
+  <!-- CATÁLOGO DE PRODUTOS -->
+  <!-- ============================= -->
+
+  <section class="store-products">
+
+    <div class="products-header">
+      <h2>Produtos Disponíveis</h2>
+      <p>Veja os produtos disponíveis nesta loja.</p>
+    </div>
+
+
+    <div id="productsGrid" class="products-grid">
+
+      <!-- PRODUTO TEMPLATE -->
+
+      <div class="product-card">
+
+        <div class="product-image">
+          <img src="" alt="Produto">
+        </div>
+
+        <div class="product-info">
+
+          <h3 class="product-name">Nome do Produto</h3>
+
+          <p class="product-description">
+            Pequena descrição do produto
+          </p>
+
+          <div class="product-meta">
+
+            <span class="product-price">
+              €0.00
+            </span>
+
+            <span class="product-stock">
+              Stock: 0
+            </span>
+
+          </div>
+
+          <div class="product-actions">
+
+            <!-- botão muda conforme o tipo -->
+            <button class="action-btn">
+              Comprar
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FIM PRODUTO TEMPLATE -->
+
+    </div>
+
+  </section>
+
+
+
+  <!-- ============================= -->
+  <!-- ADMIN - ADICIONAR PRODUTO -->
+  <!-- (visível apenas ao dono) -->
+  <!-- ============================= -->
+
+  <section class="add-product">
+
+    <h2>Adicionar Produto</h2>
+
+    <form id="productForm">
+
+      <div class="form-group">
+        <label>Nome do Produto</label>
+        <input type="text" id="productName" required>
+      </div>
+
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="productDescription"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Preço</label>
+        <input type="number" id="productPrice" step="0.01">
+      </div>
+
+      <div class="form-group">
+        <label>Quantidade em Stock</label>
+        <input type="number" id="productStock">
+      </div>
+
+      <div class="form-group">
+        <label>Foto do Produto</label>
+        <input type="file" id="productImage" accept="image/*">
+      </div>
+
+      <div class="form-group">
+        <label>Tipo de Ação do Cliente</label>
+
+        <select id="productAction">
+
+          <option value="buy">Comprar</option>
+          <option value="order">Encomendar</option>
+          <option value="reserve">Reservar</option>
+          <option value="subscribe">Inscrever</option>
+
+        </select>
+
+      </div>
+
+      <button type="submit">
+        Adicionar Produto
+      </button>
+
+    </form>
+
+  </section>
+
+</section>
+
+
+
+<section class="store-social-page">
+
+<!-- ========================= -->
+<!-- PERFIL DA LOJA -->
+<!-- ========================= -->
+
+<header class="store-profile">
+
+<div class="profile-banner"></div>
+
+<div class="profile-main">
+
+<div class="profile-avatar">
+<img id="storeLogo" src="" alt="Logo">
+</div>
+
+<div class="profile-info">
+
+<h1 id="storeName">Nome da Loja</h1>
+
+<p id="storeDescription">
+Descrição curta do negócio.
+</p>
+
+<div class="profile-stats">
+
+<div class="stat">
+<span id="storeProducts">0</span>
+<p>Produtos</p>
+</div>
+
+<div class="stat">
+<span id="storeFollowers">0</span>
+<p>Seguidores</p>
+</div>
+
+<div class="stat">
+<span id="storeLikes">0</span>
+<p>Gostos</p>
+</div>
+
+</div>
+
+<div class="profile-actions">
+
+<button class="follow-btn">Seguir</button>
+<button class="contact-btn">Contactar</button>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!-- ========================= -->
+<!-- INFO RÁPIDA -->
+<!-- ========================= -->
+
+<section class="store-live-info">
+
+<div class="live-card">
+<h3>Localização</h3>
+<p id="storeLocation"></p>
+</div>
+
+<div class="live-card">
+<h3>Estado</h3>
+<p class="store-status open">Aberto agora</p>
+</div>
+
+<div class="live-card">
+<h3>Entrega</h3>
+<p>Entrega disponível</p>
+</div>
+
+<div class="live-card">
+<h3>Promoção</h3>
+<p id="storePromo">Promoção do dia</p>
+</div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- FEED DE PRODUTOS -->
+<!-- ========================= -->
+
+<section class="store-feed">
+
+<h2>Produtos e Publicações</h2>
+
+<div id="productsFeed" class="feed-grid">
+
+
+<!-- POST PRODUTO -->
+
+<article class="product-post">
+
+<div class="post-header">
+
+<img class="post-avatar" src="" alt="">
+<span class="post-store-name">Nome da Loja</span>
+
+</div>
+
+
+<div class="post-image">
+
+<img src="" alt="Produto">
+
+</div>
+
+
+<div class="post-actions">
+
+<div class="actions-left">
+
+<button class="like-btn">❤</button>
+<button class="comment-btn">💬</button>
+<button class="share-btn">↗</button>
+
+</div>
+
+<button class="save-btn">🔖</button>
+
+</div>
+
+
+<div class="post-info">
+
+<p class="post-likes">0 gostos</p>
+
+<p class="post-description">
+<strong>Produto</strong> descrição do produto
+</p>
+
+<p class="post-price">€0.00</p>
+
+<p class="post-stock">Stock: 0</p>
+
+</div>
+
+
+<div class="post-buy">
+
+<button class="buy-btn">Comprar</button>
+
+</div>
+
+
+<div class="post-comments">
+
+<div class="comment">
+<strong>Cliente</strong> comentário exemplo
+</div>
+
+</div>
+
+
+<div class="comment-box">
+
+<input type="text" placeholder="Adicionar comentário...">
+<button>Enviar</button>
+
+</div>
+
+</article>
+
+<!-- FIM POST -->
+
+</div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- ADMIN PUBLICAR PRODUTO -->
+<!-- ========================= -->
+
+<section class="publish-product">
+
+<h2>Publicar Produto</h2>
+
+<form id="productForm">
+
+<input type="text" placeholder="Nome do produto" id="productName">
+
+<textarea placeholder="Descrição" id="productDescription"></textarea>
+
+<input type="number" placeholder="Preço" id="productPrice">
+
+<input type="number" placeholder="Stock" id="productStock">
+
+<input type="file" id="productImage" accept="image/*">
+
+<select id="productAction">
+
+<option value="buy">Comprar</option>
+<option value="order">Encomendar</option>
+<option value="reserve">Reservar</option>
+<option value="subscribe">Inscrever</option>
+
+</select>
+
+<button type="submit">Publicar Produto</button>
+
+</form>
+
+</section>
+
+
+</section>

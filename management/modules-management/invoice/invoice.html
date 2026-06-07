@@ -1,0 +1,80 @@
+<section class="invoice">
+
+  <h1>Fatura</h1>
+
+<div class="card">
+  <h3>Cliente</h3>
+
+  <select id="clientSelect">
+    <option value="">— Cliente ocasional —</option>
+  </select>
+
+  <input id="clientName" placeholder="Nome do cliente" />
+  <input id="clientNif" placeholder="NIF / ID" />
+</div>
+
+
+ <div class="card">
+  <h3>Emitente</h3>
+
+  <p><strong>Negócio:</strong> <span id="businessName"></span></p>
+  <p><strong>Loja:</strong> <span id="storeName"></span></p>
+  <p><strong>Responsável:</strong> <span id="responsibleName"></span></p>
+</div>
+
+
+  <div class="card">
+    <h3>Resumo</h3>
+
+    <div class="card">
+  <h3>Registrar Pagamento</h3>
+
+  <select id="newPaymentMethod">
+    <option value="cash">Dinheiro</option>
+    <option value="card">Multicaixa</option>
+    <option value="transfer">Transferência</option>
+    <option value="kilape">Kilape / Prestação</option>
+  </select>
+
+  <input id="newPaymentAmount" type="number" step="0.01" placeholder="Valor" />
+<div id="numericPad" class="numeric-pad">
+  <button data-num="1">1</button>
+  <button data-num="2">2</button>
+  <button data-num="3">3</button>
+  <button data-num="4">4</button>
+  <button data-num="5">5</button>
+  <button data-num="6">6</button>
+  <button data-num="7">7</button>
+  <button data-num="8">8</button>
+  <button data-num="9">9</button>
+  <button data-num="0">0</button>
+  <button data-num=".">.</button>
+  <button id="clearPad">C</button>
+</div>
+
+  <button id="addPaymentBtn" class="btn btn-primary">Adicionar Pagamento</button>
+  <div id="paymentsList"></div>
+</div>
+
+
+  
+
+    <p>Total: <strong id="invoiceTotal"></strong></p>
+  </div>
+
+  <button id="generatePdf" class="btn btn-secondary">
+    Gerar Fatura (PDF)
+  </button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<p><strong>Status:</strong> <span id="invoiceStatus">—</span></p>
+  <p><strong>Nº da Fatura:</strong> <span id="invoiceNumberPreview">—</span></p>
+
+  <label>
+  Logo do Negócio
+  <input type="file" id="logoInput" accept="image/*" />
+</label>
+
+<img id="logoPreview" style="max-height:60px;margin-top:8px;display:none" />
+
+</section>

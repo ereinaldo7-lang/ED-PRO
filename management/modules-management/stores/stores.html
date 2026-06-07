@@ -1,0 +1,106 @@
+
+
+<section class="store-context-wrapper">
+
+  <div class="store-context-header">
+    <h2>Módulos da Loja</h2>
+    <p>Gestão operacional da loja ativa</p>
+  </div>
+
+  <div class="store-context-nav">
+
+    <button class="store-nav-btn" data-store-route="products">
+      <i class="fa-solid fa-box"></i>
+      <span>Produtos</span>
+    </button>
+
+    <button class="store-nav-btn" data-store-route="categories">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>Categorias</span>
+    </button>
+
+    <button class="store-nav-btn" data-store-route="kits">
+      <i class="fa-solid fa-cubes"></i>
+      <span>Kits</span>
+    </button>
+
+    <button class="store-nav-btn" data-store-route="reports">
+      <i class="fa-solid fa-chart-pie"></i>
+      <span>Relatórios</span>
+    </button>
+
+  </div>
+
+</section>
+
+<div id="storeModuleContainer"></div>
+
+
+<section class="stores">
+
+  <h1>Lojas</h1>
+  <p class="subtitle">Cada produto e serviço pertence a uma loja</p>
+
+  <!-- FORMULÁRIO -->
+  <form id="storeForm" class="card">
+
+    <label>
+      Nome da loja
+      <input type="text" id="storeName" required />
+    </label>
+
+    <label>
+      Tipo de loja
+      <select id="storeType">
+        <option value="fisica">Física</option>
+        <option value="online">Online</option>
+        <option value="servico">Serviço</option>
+      </select>
+    </label>
+
+    <label>
+      Endereço (opcional)
+      <input type="text" id="storeAddress" />
+    </label>
+
+    <button type="submit" class="btn btn-primary">
+      Adicionar loja
+    </button>
+
+  </form>
+
+  <!-- LISTA -->
+  <div class="card">
+    <h3>Lojas registadas</h3>
+    <ul id="storeList"></ul>
+  </div>
+
+</section>
+<div class="card">
+  <h3>Tabela de Lojas</h3>
+
+  <th>Ações</th>
+
+  <table class="wela-table">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Tipo</th>
+        <th>Endereço</th>
+        <th>Criado em</th>
+      </tr>
+    </thead>
+    <tbody id="storesTableBody">
+      <!-- preenchido via JS -->
+    </tbody>
+  </table>
+</div>
+
+
+<div class="store-actions">
+
+<button id="openStorefrontBuilder" class="btn-storefront">
+Criar Página Pública
+</button>
+
+</div>

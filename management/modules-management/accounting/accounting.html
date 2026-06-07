@@ -1,0 +1,199 @@
+<section class="accounting-container">
+
+<h1>Contabilidade</h1>
+
+<div class="accounting-filters">
+<label>Loja</label>
+<select id="accounting-store"></select>
+
+<label>Período</label>
+<input type="month" id="accounting-period">
+
+<button id="btn-close-period" class="btn-primary">
+Fechar Período
+</button>
+
+<button id="btn-export-closing-pdf" class="btn-outline">
+Exportar Fechamento
+</button>
+</div>
+
+<hr>
+
+<h2>Demonstração de Resultados (DRE)</h2>
+
+<table class="table">
+<tr>
+<td>Receita</td>
+<td id="acc-revenue">0.00</td>
+</tr>
+
+<tr>
+<td>CMV</td>
+<td id="acc-cmv">0.00</td>
+</tr>
+
+<tr>
+<td>Lucro Bruto</td>
+<td id="acc-gross">0.00</td>
+</tr>
+
+<tr>
+<td>Despesas Operacionais</td>
+<td id="acc-operational">0.00</td>
+</tr>
+
+<tr>
+<td><strong>Lucro Líquido</strong></td>
+<td id="acc-net"><strong>0.00</strong></td>
+</tr>
+</table>
+
+<hr>
+
+<h2>Balanço</h2>
+
+<table class="table">
+<tr>
+<td>Caixa</td>
+<td id="acc-cash">0.00</td>
+</tr>
+
+<tr>
+<td>Estoque</td>
+<td id="acc-stock">0.00</td>
+</tr>
+
+<tr>
+<td><strong>Total Ativos</strong></td>
+<td id="acc-total-assets">0.00</td>
+</tr>
+
+<tr>
+<td>Passivos</td>
+<td id="acc-total-liabilities">0.00</td>
+</tr>
+
+<tr>
+<td><strong>Patrimônio Líquido</strong></td>
+<td id="acc-equity">0.00</td>
+</tr>
+</table>
+
+<hr>
+
+<h2>Fluxo de Caixa</h2>
+
+<table class="table">
+<tr>
+<td>Entradas</td>
+<td id="acc-cash-in">0.00</td>
+</tr>
+
+<tr>
+<td>Saídas</td>
+<td id="acc-cash-out">0.00</td>
+</tr>
+
+<tr>
+<td><strong>Saldo</strong></td>
+<td id="acc-cash-balance">0.00</td>
+</tr>
+</table>
+
+<hr>
+
+<h2>Livro Diário</h2>
+
+<table class="table">
+<thead>
+<tr>
+<th>Data</th>
+<th>Descrição</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+
+<tbody id="journal-body"></tbody>
+</table>
+
+<hr>
+
+<h2>Livro Razão</h2>
+
+<div class="ledger-controls">
+<label>Conta</label>
+
+<select id="ledger-account">
+<option value="cash">Caixa</option>
+<option value="revenue">Receita</option>
+<option value="cmv">CMV</option>
+<option value="operational">Despesas Operacionais</option>
+<option value="stock">Estoque</option>
+</select>
+</div>
+
+<div class="ledger-balances">
+<p>Saldo Inicial: <strong id="ledger-opening">0.00</strong></p>
+<p>Saldo Final: <strong id="ledger-closing">0.00</strong></p>
+</div>
+
+<table class="table">
+<thead>
+<tr>
+<th>Data</th>
+<th>Descrição</th>
+<th>Débito</th>
+<th>Crédito</th>
+<th>Saldo</th>
+</tr>
+</thead>
+
+<tbody id="ledger-body"></tbody>
+</table>
+
+<hr>
+
+<h2>Balancete</h2>
+
+<table class="table">
+<thead>
+<tr>
+<th>Conta</th>
+<th>Débito</th>
+<th>Crédito</th>
+<th>Saldo</th>
+</tr>
+</thead>
+
+<tbody id="trialbalance-body"></tbody>
+
+<tfoot>
+<tr>
+<td><strong>Total</strong></td>
+<td id="trial-total-debit">0.00</td>
+<td id="trial-total-credit">0.00</td>
+<td></td>
+</tr>
+</tfoot>
+</table>
+
+<hr>
+
+<h2>Histórico de Fechamentos</h2>
+
+<table class="table">
+<thead>
+<tr>
+<th>Período</th>
+<th>Data Fechamento</th>
+<th>Total Ativos</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody id="closing-history-body"></tbody>
+</table>
+
+</section>
